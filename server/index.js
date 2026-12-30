@@ -24,7 +24,7 @@ app.get('/api/admin/pending',auth,admin,async(req,res)=>res.json(await Article.f
 const __dirname=path.dirname(fileURLToPath(import.meta.url));
 const distPath=path.resolve(__dirname,'../dist');
 app.use(express.static(distPath));
-app.get('*',(req,res)=>res.sendFile(path.join(distPath,'index.html'),err=>{if(err)res.status(404).send('SLHUB frontend is not built yet. Run npm run build.')}));
+app.get('/{*splat}',(req,res)=>res.sendFile(path.join(distPath,'index.html'),err=>{if(err)res.status(404).send('SLHUB frontend is not built yet. Run npm run build.')})); frontend is not built yet. Run npm run build.')}));
 const port=process.env.PORT||5000;
 if(!process.env.JWT_SECRET)throw new Error('JWT_SECRET is required in .env');
 if(!process.env.MONGODB_URI)throw new Error('MONGODB_URI is required in .env');
