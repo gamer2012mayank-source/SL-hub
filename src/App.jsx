@@ -259,8 +259,8 @@ function App() {
             setCategory('All');
           }}
         >
-          <span className="brand-mark">S</span>
-          LHUB<span className="brand-dot">.</span>
+          <span className="brand-mark">SL</span>
+           HUB<span className="brand-dot">.</span>
         </a>
 
         <nav className={menu ? 'nav-links open' : 'nav-links'}>
