@@ -1,0 +1,27 @@
+{
+  "name": "slhub",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview",
+    "server": "node server/index.js",
+    "start": "node server/index.js"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "vite": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "lucide-react": "latest",
+    "express": "latest",
+    "cors": "latest",
+    "mongoose": "latest",
+    "dotenv": "latest",
+    "bcryptjs": "latest",
+    "jsonwebtoken": "latest"
+  },
+  "devDependencies": {}
+}
