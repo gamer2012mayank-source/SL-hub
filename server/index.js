@@ -1,26 +1,43 @@
-```javascript
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import helmet from 'helmet';
+import rateLimit from 'express-rate-limit';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const app = express();
+const PORT = process.env.PORT || 5000;
 
-app.use(cors({
-  origin: process.env.CLIENT_ORIGIN || true
-}));
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const distPath = path.resolve(__dirname, '../dist');
+
+// SECURITY
+app.use(helmet({ contentSecurityPolicy: false }));
+
+if (process.env.CLIENT_ORIGIN) {
+  app.use(cors({ origin: process.env.CLIENT_ORIGIN }));
+}
 
 app.use(express.json({ limit: '2mb' }));
+
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: { error: 'Too many attempts. Please try again later.' }
+});
 
 // USER MODEL
 const UserSchema = new mongoose.Schema({
   name: {
     type: String,
-    required: true
+    required: true,
+    trim: true
   },
   email: {
     type: String,
@@ -40,12 +57,12 @@ const UserSchema = new mongoose.Schema({
   }
 }, { timestamps: true });
 
-
 // ARTICLE MODEL
 const ArticleSchema = new mongoose.Schema({
   title: {
     type: String,
-    required: true
+    required: true,
+    trim: true
   },
   slug: {
     type: String,
@@ -73,14 +90,15 @@ const ArticleSchema = new mongoose.Schema({
 const User = mongoose.model('User', UserSchema);
 const Article = mongoose.model('Article', ArticleSchema);
 
-
-// AUTHENTICATION MIDDLEWARE
-const auth = (req, res, next) => {
+// AUTHENTICATION
+function auth(req, res, next) {
   try {
     const header = req.headers.authorization || '';
 
     if (!header.startsWith('Bearer ')) {
-      throw new Error('Missing token');
+      return res.status(401).json({
+        error: 'Authentication required'
+      });
     }
 
     req.user = jwt.verify(
@@ -91,23 +109,21 @@ const auth = (req, res, next) => {
     next();
   } catch {
     return res.status(401).json({
-      error: 'Authentication required'
+      error: 'Invalid or expired login session'
     });
   }
-};
+}
 
-
-// ADMIN MIDDLEWARE
-const admin = (req, res, next) => {
-  if (req.user.role === 'admin') {
+// ADMIN ACCESS
+function admin(req, res, next) {
+  if (req.user && req.user.role === 'admin') {
     return next();
   }
 
   return res.status(403).json({
     error: 'Admin access required'
   });
-};
-
+}
 
 // HEALTH CHECK
 app.get('/api/health', (req, res) => {
@@ -117,26 +133,31 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-
 // REGISTER
-app.post('/api/auth/register', async (req, res) => {
+app.post('/api/auth/register', authLimiter, async (req, res) => {
   try {
     const { name, email, password } = req.body;
 
     if (
-      !name?.trim() ||
-      !email?.trim() ||
-      !password ||
+      typeof name !== 'string' ||
+      typeof email !== 'string' ||
+      typeof password !== 'string' ||
+      !name.trim() ||
+      !email.trim() ||
       password.length < 8
     ) {
       return res.status(400).json({
-        error: 'Provide name, email and a password of at least 8 characters'
+        error: 'Provide your name, email and a password of at least 8 characters'
       });
     }
 
-    const normalized = email.trim().toLowerCase();
+    const normalizedEmail = email.trim().toLowerCase();
 
-    if (await User.findOne({ email: normalized })) {
+    const existingUser = await User.findOne({
+      email: normalizedEmail
+    });
+
+    if (existingUser) {
       return res.status(409).json({
         error: 'Email already registered'
       });
@@ -144,11 +165,11 @@ app.post('/api/auth/register', async (req, res) => {
 
     const user = await User.create({
       name: name.trim(),
-      email: normalized,
+      email: normalizedEmail,
       passwordHash: await bcrypt.hash(password, 12)
     });
 
-    res.status(201).json({
+    return res.status(201).json({
       message: 'Account created',
       user: {
         id: user.id,
@@ -157,30 +178,37 @@ app.post('/api/auth/register', async (req, res) => {
         role: user.role
       }
     });
+  } catch (error) {
+    if (error.code === 11000) {
+      return res.status(409).json({
+        error: 'Email already registered'
+      });
+    }
 
-  } catch (e) {
-    console.error('Registration error:', e.message);
+    console.error('Registration error:', error.message);
 
-    res.status(500).json({
+    return res.status(500).json({
       error: 'Could not create account'
     });
   }
 });
 
-
 // LOGIN
-app.post('/api/auth/login', async (req, res) => {
+app.post('/api/auth/login', authLimiter, async (req, res) => {
   try {
-    const user = await User.findOne({
-      email: (req.body.email || '').trim().toLowerCase()
-    });
+    const email = typeof req.body.email === 'string'
+      ? req.body.email.trim().toLowerCase()
+      : '';
+
+    const password = typeof req.body.password === 'string'
+      ? req.body.password
+      : '';
+
+    const user = await User.findOne({ email });
 
     if (
       !user ||
-      !await bcrypt.compare(
-        req.body.password || '',
-        user.passwordHash
-      )
+      !await bcrypt.compare(password, user.passwordHash)
     ) {
       return res.status(401).json({
         error: 'Invalid email or password'
@@ -196,7 +224,7 @@ app.post('/api/auth/login', async (req, res) => {
       { expiresIn: '2h' }
     );
 
-    res.json({
+    return res.json({
       token,
       user: {
         id: user.id,
@@ -205,16 +233,14 @@ app.post('/api/auth/login', async (req, res) => {
         role: user.role
       }
     });
+  } catch (error) {
+    console.error('Login error:', error.message);
 
-  } catch (e) {
-    console.error('Login error:', e.message);
-
-    res.status(500).json({
+    return res.status(500).json({
       error: 'Could not sign in'
     });
   }
 });
-
 
 // GET PUBLISHED ARTICLES
 app.get('/api/articles', async (req, res) => {
@@ -232,17 +258,15 @@ app.get('/api/articles', async (req, res) => {
       .sort({ createdAt: -1 })
       .limit(100);
 
-    res.json(articles);
+    return res.json(articles);
+  } catch (error) {
+    console.error('Article loading error:', error.message);
 
-  } catch (e) {
-    console.error('Article loading error:', e.message);
-
-    res.status(500).json({
+    return res.status(500).json({
       error: 'Could not load articles'
     });
   }
 });
-
 
 // SUBMIT ARTICLE
 app.post('/api/articles', auth, async (req, res) => {
@@ -255,9 +279,20 @@ app.post('/api/articles', auth, async (req, res) => {
       tags = []
     } = req.body;
 
-    if (!title?.trim() || !content?.trim()) {
+    if (
+      typeof title !== 'string' ||
+      typeof content !== 'string' ||
+      !title.trim() ||
+      !content.trim()
+    ) {
       return res.status(400).json({
         error: 'Title and story content are required'
+      });
+    }
+
+    if (!Array.isArray(tags)) {
+      return res.status(400).json({
+        error: 'Tags must be a list'
       });
     }
 
@@ -272,29 +307,27 @@ app.post('/api/articles', auth, async (req, res) => {
       excerpt,
       content,
       category,
-      tags,
+      tags: tags.filter(tag => typeof tag === 'string'),
       author: req.user.id,
       status: req.user.role === 'admin'
         ? 'published'
         : 'pending'
     });
 
-    res.status(201).json({
+    return res.status(201).json({
       message: article.status === 'published'
         ? 'Published'
         : 'Submitted for review',
       article
     });
+  } catch (error) {
+    console.error('Article submission error:', error.message);
 
-  } catch (e) {
-    console.error('Article submission error:', e.message);
-
-    res.status(500).json({
+    return res.status(500).json({
       error: 'Could not submit story'
     });
   }
 });
-
 
 // ADMIN: UPDATE ARTICLE STATUS
 app.patch(
@@ -303,9 +336,9 @@ app.patch(
   admin,
   async (req, res) => {
     try {
-      const allowed = ['published', 'rejected'];
+      const allowedStatuses = ['published', 'rejected'];
 
-      if (!allowed.includes(req.body.status)) {
+      if (!allowedStatuses.includes(req.body.status)) {
         return res.status(400).json({
           error: 'Invalid status'
         });
@@ -314,7 +347,7 @@ app.patch(
       const article = await Article.findByIdAndUpdate(
         req.params.id,
         { status: req.body.status },
-        { new: true }
+        { new: true, runValidators: true }
       );
 
       if (!article) {
@@ -323,20 +356,18 @@ app.patch(
         });
       }
 
-      res.json(article);
+      return res.json(article);
+    } catch (error) {
+      console.error('Admin update error:', error.message);
 
-    } catch (e) {
-      console.error('Admin update error:', e.message);
-
-      res.status(400).json({
+      return res.status(400).json({
         error: 'Invalid article ID or request'
       });
     }
   }
 );
 
-
-// ADMIN: PENDING ARTICLES
+// ADMIN: GET PENDING ARTICLES
 app.get('/api/admin/pending', auth, admin, async (req, res) => {
   try {
     const articles = await Article.find({
@@ -345,66 +376,57 @@ app.get('/api/admin/pending', auth, admin, async (req, res) => {
       .populate('author', 'name email')
       .sort({ createdAt: 1 });
 
-    res.json(articles);
+    return res.json(articles);
+  } catch (error) {
+    console.error('Pending articles error:', error.message);
 
-  } catch (e) {
-    console.error('Pending articles error:', e.message);
-
-    res.status(500).json({
+    return res.status(500).json({
       error: 'Could not load pending articles'
     });
   }
 });
 
-
 // FRONTEND STATIC FILES
-const __dirname = path.dirname(
-  fileURLToPath(import.meta.url)
-);
-
-const distPath = path.resolve(__dirname, '../dist');
-
 app.use(express.static(distPath));
-
 
 // EXPRESS 5 FRONTEND FALLBACK
 app.get('/{*splat}', (req, res) => {
   res.sendFile(
     path.join(distPath, 'index.html'),
-    err => {
-      if (err) {
-        console.error('Frontend file error:', err.message);
+    error => {
+      if (error) {
+        console.error('Frontend file error:', error.message);
 
-        res.status(404).send(
-          'SLHUB frontend is not built yet. Run npm run build.'
-        );
+        if (!res.headersSent) {
+          res.status(404).send(
+            'SLHUB frontend is not built yet. Run npm run build.'
+          );
+        }
       }
     }
   );
 });
 
+// START SERVER
+async function startServer() {
+  if (!process.env.JWT_SECRET) {
+    throw new Error('JWT_SECRET is missing');
+  }
 
-// SERVER START
-const port = process.env.PORT || 5000;
+  if (!process.env.MONGODB_URI) {
+    throw new Error('MONGODB_URI is missing');
+  }
 
-if (!process.env.JWT_SECRET) {
-  throw new Error('JWT_SECRET is missing');
-}
+  await mongoose.connect(process.env.MONGODB_URI);
 
-if (!process.env.MONGODB_URI) {
-  throw new Error('MONGODB_URI is missing');
-}
+  console.log('MongoDB connected successfully');
 
-mongoose.connect(process.env.MONGODB_URI)
-  .then(() => {
-    console.log('MongoDB connected successfully');
-
-    app.listen(port, () => {
-      console.log(`SLHUB server running on port ${port}`);
-    });
-  })
-  .catch((error) => {
-    console.error('MongoDB connection failed:', error.message);
-    process.exit(1);
+  app.listen(PORT, () => {
+    console.log('SLHUB server running on port ' + PORT);
   });
-```
+}
+
+startServer().catch(error => {
+  console.error('Server startup failed:', error.message);
+  process.exit(1);
+});
