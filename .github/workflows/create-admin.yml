@@ -8,19 +8,21 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Get repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Node
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
       - name: Install dependencies
         run: npm install
+        working-directory: ./src
 
       - name: Create admin account
-        run: node server/create-admin.js
+        run: node ../server/create-admin.js
+        working-directory: ./src
         env:
           MONGODB_URI: ${{ secrets.MONGODB_URI }}
           ADMIN_NAME: ${{ secrets.ADMIN_NAME }}
