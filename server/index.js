@@ -388,4 +388,23 @@ app.get('/{*splat}', (req, res) => {
 const port = process.env.PORT || 5000;
 
 if (!process.env.JWT_SECRET) {
-  throw new Error('JWT
+  throw new Error('JWT_SECRET is missing');
+}
+
+if (!process.env.MONGODB_URI) {
+  throw new Error('MONGODB_URI is missing');
+}
+
+mongoose.connect(process.env.MONGODB_URI)
+  .then(() => {
+    console.log('MongoDB connected successfully');
+
+    app.listen(port, () => {
+      console.log(`SLHUB server running on port ${port}`);
+    });
+  })
+  .catch((error) => {
+    console.error('MongoDB connection failed:', error.message);
+    process.exit(1);
+  });
+```
