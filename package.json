@@ -21,6 +21,8 @@
     "mongoose": "latest",
     "dotenv": "latest",
     "bcryptjs": "latest",
-    "jsonwebtoken": "latest"
+    "jsonwebtoken": "latest",
+    "helmet": "latest",
+    "express-rate-limit": "latest"
   }
 }
