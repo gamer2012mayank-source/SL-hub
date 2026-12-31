@@ -236,8 +236,8 @@ export default function App() {
       setAuthForm({ name: '', email: '', password: '' });
       setNotice(`Welcome, ${data.user.name || 'reader'}!`);
         } catch (error) {
-      setNotice(error.message);
-    } finally {
+  setAuthError(error.message);
+} finally {
       setBusy(false);
     }
   }
