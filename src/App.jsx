@@ -58,33 +58,47 @@ async function request(path, options = {}) {
   return data;
 }
 
+```jsx
 function articleFromAPI(item) {
-  const author = item.author && typeof item.author === 'object'
-    ? item.author.name
-    : item.authorName;
+  const authorObject =
+    item.author && typeof item.author === 'object'
+      ? item.author
+      : null;
+
   return {
     id: String(item._id || item.id || item.slug || ''),
+
     authorId: String(
-      item.author && typeof item.author === 'object'
-        ? item.author._id || ''
-        : item.author || ''
+      authorObject?._id ||
+      item.author ||
+      item.authorId ||
+      ''
     ),
+
     title: item.title || 'Untitled story',
     excerpt: item.excerpt || '',
     content: item.content || '',
     category: item.category || 'Other',
-    author: author || 'SLHUB Writer',
+
+    author:
+      authorObject?.name ||
+      item.authorName ||
+      'SLHUB Writer',
+
     date: item.createdAt
       ? new Date(item.createdAt).toLocaleDateString(undefined, {
-          day: 'numeric', month: 'short', year: 'numeric'
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
         })
       : 'Recently published',
+
     tags: Array.isArray(item.tags) ? item.tags : [],
     coverImage: item.coverImage || '',
     color: categoryColor(item.category)
   };
 }
-
+```
 function categoryColor(category = '') {
   const colors = {
     technology: 'blue',
