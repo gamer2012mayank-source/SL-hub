@@ -174,12 +174,14 @@ export default function App() {
       googleIdentity.initialize({
         client_id: clientId,
         callback: response => {
-          if (response.credential) {
-            handleGoogleLogin(response.credential);
-          } else {
-            setAuthError('Google sign-in failed.');
-          }
-        }
+  console.log('GOOGLE CALLBACK RECEIVED');
+
+  if (response?.credential) {
+    handleGoogleLogin(response.credential);
+  } else {
+    setAuthError('Google did not return a credential.');
+  }
+}
       });
 
       container.innerHTML = '';
