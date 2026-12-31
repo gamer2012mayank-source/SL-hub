@@ -1,1 +1,130 @@
+import express from 'express';
 
+export default function profileRoutes(app, User, Article, auth) {
+
+  // GET MY PROFILE
+  app.get('/api/profile/me', auth, async (req, res) => {
+    try {
+      const user = await User.findById(req.user.id)
+        .select('-passwordHash -googleId');
+
+      if (!user) {
+        return res.status(404).json({
+          error: 'User not found'
+        });
+      }
+
+      const articles = await Article.find({
+        author: user._id,
+        status: 'published'
+      }).sort({ createdAt: -1 });
+
+      res.json({
+        user,
+        articles,
+        postsCount: articles.length
+      });
+
+    } catch (error) {
+      res.status(500).json({
+        error: 'Could not load profile'
+      });
+    }
+  });
+
+  // GET ANOTHER USER'S PROFILE
+  app.get('/api/profile/:username', auth, async (req, res) => {
+    try {
+      const user = await User.findOne({
+        username: req.params.username.toLowerCase()
+      }).select('-passwordHash -googleId');
+
+      if (!user) {
+        return res.status(404).json({
+          error: 'Profile not found'
+        });
+      }
+
+      const articles = await Article.find({
+        author: user._id,
+        status: 'published'
+      }).sort({ createdAt: -1 });
+
+      res.json({
+        user,
+        articles,
+        postsCount: articles.length
+      });
+
+    } catch (error) {
+      res.status(500).json({
+        error: 'Could not load profile'
+      });
+    }
+  });
+
+  // UPDATE MY PROFILE
+  app.put('/api/profile/me', auth, async (req, res) => {
+    try {
+      const { name, username, bio, avatar } = req.body;
+
+      if (
+        typeof name !== 'string' ||
+        typeof username !== 'string' ||
+        typeof bio !== 'string' ||
+        typeof avatar !== 'string'
+      ) {
+        return res.status(400).json({
+          error: 'Invalid profile information'
+        });
+      }
+
+      const cleanUsername = username.trim().toLowerCase();
+
+      if (!/^[a-z0-9_]{3,20}$/.test(cleanUsername)) {
+        return res.status(400).json({
+          error: 'Username must be 3–20 characters and use only letters, numbers or underscores'
+        });
+      }
+
+      const existing = await User.findOne({
+        username: cleanUsername,
+        _id: { $ne: req.user.id }
+      });
+
+      if (existing) {
+        return res.status(409).json({
+          error: 'Username is already taken'
+        });
+      }
+
+      const user = await User.findByIdAndUpdate(
+        req.user.id,
+        {
+          name: name.trim().slice(0, 60),
+          username: cleanUsername,
+          bio: bio.trim().slice(0, 160),
+          avatar: avatar.trim().slice(0, 500)
+        },
+        { new: true, runValidators: true }
+      ).select('-passwordHash -googleId');
+
+      if (!user) {
+        return res.status(404).json({
+          error: 'User not found'
+        });
+      }
+
+      res.json({
+        message: 'Profile updated successfully',
+        user
+      });
+
+    } catch (error) {
+      res.status(500).json({
+        error: 'Could not update profile'
+      });
+    }
+  });
+
+}
