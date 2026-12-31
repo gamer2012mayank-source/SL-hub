@@ -64,6 +64,11 @@ function articleFromAPI(item) {
     : item.authorName;
   return {
     id: String(item._id || item.id || item.slug || ''),
+    authorId: String(
+      item.author && typeof item.author === 'object'
+        ? item.author._id || ''
+        : item.author || ''
+    ),
     title: item.title || 'Untitled story',
     excerpt: item.excerpt || '',
     content: item.content || '',
