@@ -1289,3 +1289,14 @@ footer > span:last-child {
     padding: 24px 19px;
   }
 }
+
+.auth-error {
+  margin: 0 0 14px;
+  padding: 11px 13px;
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  border-radius: 10px;
+  background: rgba(220, 38, 38, 0.08);
+  color: #dc2626;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
