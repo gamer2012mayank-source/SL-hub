@@ -329,6 +329,48 @@ app.post('/api/articles', auth, async (req, res) => {
   }
 });
 
+// DELETE ARTICLE: AUTHOR OR ADMIN
+app.delete('/api/articles/:id', auth, async (req, res) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({
+        error: 'Invalid article ID'
+      });
+    }
+
+    const article = await Article.findById(req.params.id);
+
+    if (!article) {
+      return res.status(404).json({
+        error: 'Story not found'
+      });
+    }
+
+    const isAdmin = req.user.role === 'admin';
+    const isAuthor = article.author &&
+      article.author.toString() === req.user.id;
+
+    if (!isAdmin && !isAuthor) {
+      return res.status(403).json({
+        error: 'You can only delete your own stories'
+      });
+    }
+
+    await Article.findByIdAndDelete(req.params.id);
+
+    return res.json({
+      message: 'Story deleted successfully',
+      id: req.params.id
+    });
+  } catch (error) {
+    console.error('Article deletion error:', error.message);
+
+    return res.status(500).json({
+      error: 'Could not delete story'
+    });
+  }
+});
+
 // ADMIN: UPDATE ARTICLE STATUS
 app.patch(
   '/api/admin/articles/:id/status',
