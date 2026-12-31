@@ -764,7 +764,21 @@ export default function App() {
                 <ArrowUpRight size={16} />
               </button>
             </form>
-            <button className="text-btn auth-switch"
+
+{authMode === 'login' && (
+  <div className="google-login-section">
+    <div className="google-divider">
+      <span>OR CONTINUE WITH</span>
+    </div>
+
+    <div
+      id="google-signin-button"
+      className="google-signin-button"
+    ></div>
+  </div>
+)}
+
+<button className="text-btn auth-switch"
               onClick={() => {
   setAuthError('');
   setAuthMode(mode => mode === 'login' ? 'register' : 'login');
