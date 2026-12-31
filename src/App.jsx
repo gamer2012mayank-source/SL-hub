@@ -346,7 +346,6 @@ export default function App() {
   }
 
   async function handleGoogleLogin(credential) {
-  console.log('GOOGLE CALLBACK RECEIVED');
   setBusy(true);
   setAuthError('');
 
