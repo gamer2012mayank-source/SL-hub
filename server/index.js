@@ -252,6 +252,79 @@ app.post('/api/auth/login', authLimiter, async (req, res) => {
   }
 });
 
+// GOOGLE LOGIN
+app.post('/api/auth/google', authLimiter, async (req, res) => {
+  try {
+    const { credential } = req.body;
+
+    if (!credential) {
+      return res.status(400).json({
+        error: 'Google credential is required'
+      });
+    }
+
+    const ticket = await googleClient.verifyIdToken({
+      idToken: credential,
+      audience: process.env.GOOGLE_CLIENT_ID
+    });
+
+    const payload = ticket.getPayload();
+
+    if (!payload || !payload.sub || !payload.email || !payload.email_verified) {
+      return res.status(401).json({
+        error: 'Invalid Google account'
+      });
+    }
+
+    const email = payload.email.toLowerCase();
+
+    let user = await User.findOne({
+      $or: [
+        { googleId: payload.sub },
+        { email }
+      ]
+    });
+
+    if (!user) {
+      user = await User.create({
+        name: payload.name || 'SLHUB Reader',
+        email,
+        googleId: payload.sub,
+        passwordHash: null
+      });
+    } else if (!user.googleId) {
+      user.googleId = payload.sub;
+      await user.save();
+    }
+
+    const token = jwt.sign(
+      {
+        id: user.id,
+        role: user.role
+      },
+      process.env.JWT_SECRET,
+      { expiresIn: '2h' }
+    );
+
+    return res.json({
+      token,
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role
+      }
+    });
+
+  } catch (error) {
+    console.error('Google login error:', error.message);
+
+    return res.status(401).json({
+      error: 'Google sign-in failed. Please try again.'
+    });
+  }
+});
+
 // GET PUBLISHED ARTICLES
 app.get('/api/articles', async (req, res) => {
   try {
