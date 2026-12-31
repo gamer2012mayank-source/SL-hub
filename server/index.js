@@ -147,6 +147,9 @@ function auth(req, res, next) {
   }
 }
 
+// CONNECT PROFILE ROUTES
+profileRoutes(app, User, Article, auth);
+
 // ADMIN ACCESS
 function admin(req, res, next) {
   if (req.user && req.user.role === 'admin') {
