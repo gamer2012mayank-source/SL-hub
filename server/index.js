@@ -65,11 +65,28 @@ googleId: {
   sparse: true,
   unique: true
 },
-  role: {
-    type: String,
-    enum: ['reader', 'writer', 'admin'],
-    default: 'writer'
-  }
+  username: {
+  type: String,
+  trim: true,
+  lowercase: true,
+  unique: true,
+  sparse: true
+},
+bio: {
+  type: String,
+  trim: true,
+  maxlength: 160,
+  default: ''
+},
+avatar: {
+  type: String,
+  default: ''
+},
+role: {
+  type: String,
+  enum: ['reader', 'writer', 'admin'],
+  default: 'writer'
+}
 }, { timestamps: true });
 
 // ARTICLE MODEL
