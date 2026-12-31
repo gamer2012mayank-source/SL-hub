@@ -422,7 +422,9 @@ export default function App() {
               {activeArticle.content
                 ? activeArticle.content.split(/\n{2,}/).map((paragraph, index) =>
                     <p key={index}>{paragraph}</p>)
-                : <p>The author has not added the full story yet.</p>}
+                                : <p>The author has not added the full story yet.</p>}
+            </div>
+
             <div className="article-actions">
   <button onClick={() => toggleInList(activeArticle.id, liked, setLiked)}>
     <Heart size={17} fill={liked.includes(activeArticle.id) ? 'currentColor' : 'none'} />
