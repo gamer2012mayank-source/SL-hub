@@ -9,6 +9,7 @@ import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import profileRoutes from './routes/profile.js';
 
 const googleClient = new OAuth2Client(
   process.env.GOOGLE_CLIENT_ID
