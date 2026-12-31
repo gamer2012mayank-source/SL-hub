@@ -126,6 +126,58 @@ export default function App() {
   const [adminOpen, setAdminOpen] = useState(false);
   const [pending, setPending] = useState([]);
 
+  useEffect(() => {
+  if (!authOpen || authMode !== 'login') return;
+
+  const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+
+  if (!clientId) {
+    setAuthError('Google Client ID is not configured.');
+    return;
+  }
+
+  let attempts = 0;
+
+  const timer = setInterval(() => {
+    const google = window.google?.accounts?.id;
+    const container = document.getElementById('google-signin-button');
+
+    if (google && container) {
+      clearInterval(timer);
+
+      google.initialize({
+        client_id: clientId,
+        callback: response => {
+          if (response.credential) {
+            handleGoogleLogin(response.credential);
+          } else {
+            setAuthError('Google sign-in failed.');
+          }
+        }
+      });
+
+      container.innerHTML = '';
+
+      google.renderButton(container, {
+        theme: dark ? 'filled_black' : 'outline',
+        size: 'large',
+        shape: 'rectangular',
+        text: 'continue_with',
+        width: 320
+      });
+    }
+
+    attempts++;
+
+    if (attempts >= 50) {
+      clearInterval(timer);
+      setAuthError('Google Sign-In could not load. Please refresh.');
+    }
+  }, 200);
+
+  return () => clearInterval(timer);
+}, [authOpen, authMode, dark]);
+
   const isAdmin = user?.role === 'admin';
 
   async function loadArticles(showLoader = true) {
