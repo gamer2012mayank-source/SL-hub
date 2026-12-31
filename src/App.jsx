@@ -270,6 +270,34 @@ export default function App() {
     }
   }
 
+  async function handleGoogleLogin(credential) {
+  setBusy(true);
+  setAuthError('');
+
+  try {
+    const data = await request('/auth/google', {
+      method: 'POST',
+      body: JSON.stringify({ credential })
+    });
+
+    if (!data.token || !data.user) {
+      throw new Error('Incomplete Google sign-in response.');
+    }
+
+    localStorage.setItem(STORAGE.token, data.token);
+    localStorage.setItem(STORAGE.user, JSON.stringify(data.user));
+
+    setUser(data.user);
+    setAuthOpen(false);
+    setAuthForm({ name: '', email: '', password: '' });
+    setNotice(`Welcome, ${data.user.name || 'reader'}!`);
+  } catch (error) {
+    setAuthError(error.message || 'Google sign-in failed.');
+  } finally {
+    setBusy(false);
+  }
+  }
+  
   function logout() {
     localStorage.removeItem(STORAGE.token);
     localStorage.removeItem(STORAGE.user);
