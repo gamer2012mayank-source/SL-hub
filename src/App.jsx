@@ -234,12 +234,12 @@ export default function App() {
       setAuthOpen(false);
       setAuthForm({ name: '', email: '', password: '' });
       setNotice(`Welcome, ${data.user.name || 'reader'}!`);
-    } catch (error) {
+        } catch (error) {
       setNotice(error.message);
     } finally {
       setBusy(false);
     }
-        }
+  }
 
   function logout() {
     localStorage.removeItem(STORAGE.token);
