@@ -648,7 +648,8 @@ export default function App() {
   setAuthError('');
   setAuthMode(mode => mode === 'login' ? 'register' : 'login');
 }}
-              {authMode === 'login' ? 'New to SLHUB? Create an account' : 'Already have an account? Sign in'}
+>
+  {authMode === 'login' ? 'New to SLHUB? Create an account' : 'Already have an account? Sign in'}
             </button>
           </section>
         </div>
