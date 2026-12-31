@@ -240,7 +240,6 @@ export default function App() {
       setBusy(false);
     }
         }
-  }
 
   function logout() {
     localStorage.removeItem(STORAGE.token);
