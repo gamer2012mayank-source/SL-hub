@@ -209,7 +209,7 @@ export default function App() {
   async function submitAuth(event) {
     event.preventDefault();
     setBusy(true);
-    setNotice('');
+    setAuthError('');
     try {
       const payload = authMode === 'register'
         ? authForm
