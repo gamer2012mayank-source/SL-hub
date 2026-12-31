@@ -173,7 +173,8 @@ export default function App() {
     try {
       googleIdentity.initialize({
         client_id: clientId,
-        callback: response => {
+ux_mode: 'popup',
+callback: response => {
   console.log('GOOGLE CALLBACK RECEIVED');
 
   if (response?.credential) {
