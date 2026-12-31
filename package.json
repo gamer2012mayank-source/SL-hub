@@ -23,6 +23,7 @@
     "bcryptjs": "latest",
     "jsonwebtoken": "latest",
     "helmet": "latest",
-    "express-rate-limit": "latest"
+    "express-rate-limit": "latest",
+    "google-auth-library": "latest"
   }
 }
