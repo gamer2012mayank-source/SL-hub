@@ -172,23 +172,15 @@ export default function App() {
 
     try {
       googleIdentity.initialize({
-  client_id: clientId,
-  ux_mode: 'popup',
-  callback: response => {
-    if (response?.credential) {
-      handleGoogleLogin(response.credential);
-    } else {
-      setAuthError('Google did not return a credential. Please try again.');
-    }
-  }
-});
-
-  if (response?.credential) {
-    handleGoogleLogin(response.credential);
-  } else {
-    setAuthError('Google did not return a credential.');
-  }
-}
+        client_id: clientId,
+        ux_mode: 'popup',
+        callback: response => {
+          if (response?.credential) {
+            handleGoogleLogin(response.credential);
+          } else {
+            setAuthError('Google did not return a credential. Please try again.');
+          }
+        }
       });
 
       container.innerHTML = '';
@@ -209,7 +201,6 @@ export default function App() {
 
   return () => clearInterval(timer);
 }, [authOpen, authMode, dark]);
-
   const isAdmin = user?.role === 'admin';
 
   async function loadArticles(showLoader = true) {
