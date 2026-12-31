@@ -191,6 +191,29 @@ export default function App() {
       : [...current, id]);
   }
 
+    async function deleteArticle(article) {
+    const confirmed = window.confirm(
+      `Are you sure you want to delete "${article.title}"? This cannot be undone.`
+    );
+
+    if (!confirmed) return;
+
+    try {
+      await request(`/articles/${article.id}`, {
+        method: 'DELETE'
+      });
+
+      setArticles(current =>
+        current.filter(item => item.id !== article.id)
+      );
+
+      setActiveArticle(null);
+      setNotice('Story deleted successfully.');
+    } catch (error) {
+      setNotice(error.message || 'Could not delete story.');
+    }
+    }
+  
   function openAuth(mode = 'login') {
     setAuthMode(mode);
     setAuthOpen(true);
