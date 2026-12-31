@@ -423,17 +423,28 @@ export default function App() {
                 ? activeArticle.content.split(/\n{2,}/).map((paragraph, index) =>
                     <p key={index}>{paragraph}</p>)
                 : <p>The author has not added the full story yet.</p>}
-            </div>
             <div className="article-actions">
-              <button onClick={() => toggleInList(activeArticle.id, liked, setLiked)}>
-                <Heart size={17} fill={liked.includes(activeArticle.id) ? 'currentColor' : 'none'} />
-                {liked.includes(activeArticle.id) ? 'Liked' : 'Like'}
-              </button>
-              <button onClick={() => toggleInList(activeArticle.id, saved, setSaved)}>
-                <Bookmark size={17} fill={saved.includes(activeArticle.id) ? 'currentColor' : 'none'} />
-                {saved.includes(activeArticle.id) ? 'Saved' : 'Save'}
-              </button>
-            </div>
+  <button onClick={() => toggleInList(activeArticle.id, liked, setLiked)}>
+    <Heart size={17} fill={liked.includes(activeArticle.id) ? 'currentColor' : 'none'} />
+    {liked.includes(activeArticle.id) ? 'Liked' : 'Like'}
+  </button>
+
+  <button onClick={() => toggleInList(activeArticle.id, saved, setSaved)}>
+    <Bookmark size={17} fill={saved.includes(activeArticle.id) ? 'currentColor' : 'none'} />
+    {saved.includes(activeArticle.id) ? 'Saved' : 'Save'}
+  </button>
+
+  {(user?.role === 'admin' ||
+    String(activeArticle.authorId) === String(user?._id || user?.id)) && (
+    <button
+      className="delete-story-btn"
+      onClick={() => deleteArticle(activeArticle)}
+    >
+      <Trash2 size={17} />
+      Delete story
+    </button>
+  )}
+</div>
           </article>
         </main>
       ) : (
