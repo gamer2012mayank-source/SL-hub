@@ -644,7 +644,10 @@ export default function App() {
               </button>
             </form>
             <button className="text-btn auth-switch"
-              onClick={() => setAuthMode(mode => mode === 'login' ? 'register' : 'login')}>
+              onClick={() => {
+  setAuthError('');
+  setAuthMode(mode => mode === 'login' ? 'register' : 'login');
+}}
               {authMode === 'login' ? 'New to SLHUB? Create an account' : 'Already have an account? Sign in'}
             </button>
           </section>
