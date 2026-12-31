@@ -20,7 +20,12 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distPath = path.resolve(__dirname, '../dist');
 
 // SECURITY
-app.use(helmet({ contentSecurityPolicy: false }));
+app.use(helmet({
+  contentSecurityPolicy: false,
+  crossOriginOpenerPolicy: {
+    policy: 'same-origin-allow-popups'
+  }
+}));
 
 if (process.env.CLIENT_ORIGIN) {
   app.use(cors({ origin: process.env.CLIENT_ORIGIN }));
