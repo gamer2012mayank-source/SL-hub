@@ -58,7 +58,6 @@ async function request(path, options = {}) {
   return data;
 }
 
-```jsx
 function articleFromAPI(item) {
   const authorObject =
     item.author && typeof item.author === 'object'
@@ -98,7 +97,6 @@ function articleFromAPI(item) {
     color: categoryColor(item.category)
   };
 }
-```
 function categoryColor(category = '') {
   const colors = {
     technology: 'blue',
