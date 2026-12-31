@@ -172,14 +172,16 @@ export default function App() {
 
     try {
       googleIdentity.initialize({
-        client_id: clientId,
-ux_mode: 'popup',
-callback: response => {
-  setAuthError(
-    response?.credential
-      ? 'Google callback received. Signing you in...'
-      : 'Google callback received without a credential.'
-  );
+  client_id: clientId,
+  ux_mode: 'popup',
+  callback: response => {
+    if (response?.credential) {
+      handleGoogleLogin(response.credential);
+    } else {
+      setAuthError('Google did not return a credential. Please try again.');
+    }
+  }
+});
 
   if (response?.credential) {
     handleGoogleLogin(response.credential);
