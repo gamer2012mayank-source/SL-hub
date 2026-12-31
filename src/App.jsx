@@ -609,6 +609,11 @@ export default function App() {
                 : 'Join the community and share your ideas with readers.'}
             </p>
             <form onSubmit={submitAuth}>
+              {authError && (
+  <div className="auth-error" role="alert">
+    {authError}
+  </div>
+)}
               {authMode === 'register' && (
                 <label>
                   Your name
