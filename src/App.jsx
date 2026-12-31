@@ -127,25 +127,40 @@ export default function App() {
   const [pending, setPending] = useState([]);
 
   useEffect(() => {
+  useEffect(() => {
   if (!authOpen || authMode !== 'login') return;
 
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
 
   if (!clientId) {
-    setAuthError('Google Client ID is not configured.');
+    setAuthError('Google Client ID is missing. Check Render environment variables.');
     return;
   }
 
   let attempts = 0;
 
   const timer = setInterval(() => {
-    const google = window.google?.accounts?.id;
+    const googleIdentity = window.google?.accounts?.id;
     const container = document.getElementById('google-signin-button');
 
-    if (google && container) {
-      clearInterval(timer);
+    attempts++;
 
-      google.initialize({
+    if (!googleIdentity || !container) {
+      if (attempts >= 50) {
+        clearInterval(timer);
+        setAuthError(
+          !googleIdentity
+            ? 'Google script did not load. Check index.html.'
+            : 'Google button container was not found.'
+        );
+      }
+      return;
+    }
+
+    clearInterval(timer);
+
+    try {
+      googleIdentity.initialize({
         client_id: clientId,
         callback: response => {
           if (response.credential) {
@@ -158,20 +173,17 @@ export default function App() {
 
       container.innerHTML = '';
 
-      google.renderButton(container, {
+      googleIdentity.renderButton(container, {
         theme: dark ? 'filled_black' : 'outline',
         size: 'large',
         shape: 'rectangular',
         text: 'continue_with',
         width: 320
       });
-    }
 
-    attempts++;
-
-    if (attempts >= 50) {
-      clearInterval(timer);
-      setAuthError('Google Sign-In could not load. Please refresh.');
+    } catch (error) {
+      console.error('Google button error:', error);
+      setAuthError('Google button error: ' + error.message);
     }
   }, 200);
 
