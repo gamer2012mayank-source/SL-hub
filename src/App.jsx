@@ -175,7 +175,11 @@ export default function App() {
         client_id: clientId,
 ux_mode: 'popup',
 callback: response => {
-  console.log('GOOGLE CALLBACK RECEIVED');
+  setAuthError(
+    response?.credential
+      ? 'Google callback received. Signing you in...'
+      : 'Google callback received without a credential.'
+  );
 
   if (response?.credential) {
     handleGoogleLogin(response.credential);
