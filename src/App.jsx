@@ -2,15 +2,21 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   Search, Menu, ArrowUpRight, Heart, Bookmark, PenLine,
   ChevronRight, Sun, Moon, Sparkles, Flame, Layers, X,
-  LogIn, LogOut
+  LogIn, LogOut, Check, Shield, Send
 } from 'lucide-react';
+import './style.css';
 
-const cats = ['All', 'Technology', 'Gaming', 'Anime', 'Education', 'Entertainment', 'Lifestyle'];
+const cats = [
+  'All', 'Technology', 'Gaming', 'Anime',
+  'Education', 'Entertainment', 'Lifestyle'
+];
+
 const API = import.meta.env.VITE_API_URL || '';
 
-const request = async (path, options = {}) => {
+async function request(path, options = {}) {
   const token = localStorage.getItem('slhub_token');
-  const res = await fetch(`${API}/api${path}`, {
+
+  const response = await fetch(`${API}/api${path}`, {
     ...options,
     headers: {
       'Content-Type': 'application/json',
@@ -19,109 +25,184 @@ const request = async (path, options = {}) => {
     }
   });
 
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || 'Request failed');
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.error || 'Something went wrong.');
+  }
+
   return data;
-};
+}
 
-const formatArticle = (a) => ({
-  id: a._id,
-  cat: (a.category || 'Other').toUpperCase(),
-  title: a.title,
-  desc: a.excerpt || '',
-  content: a.content || '',
-  author: a.author?.name || 'SLHUB Writer',
-  time: '5 min read',
-  date: new Date(a.createdAt).toLocaleDateString(),
-  color: 'blue',
-  tag: (a.tags || [])[0] || 'Community story',
-  emoji: '✦'
-});
+function formatArticle(article) {
+  return {
+    id: article._id,
+    cat: article.category || 'Other',
+    title: article.title || 'Untitled story',
+    desc: article.excerpt || '',
+    content: article.content || '',
+    author: article.author?.name || 'SLHUB Writer',
+    date: article.createdAt
+      ? new Date(article.createdAt).toLocaleDateString()
+      : '',
+    tag: article.tags?.[0] || 'Community story',
+    emoji: '✦',
+    color: 'blue'
+  };
+}
 
-function App() {
+export default function App() {
+  const [dark, setDark] = useState(true);
+  const [menu, setMenu] = useState(false);
   const [category, setCategory] = useState('All');
   const [query, setQuery] = useState('');
-  const [dark, setDark] = useState(true);
-  const [saved, setSaved] = useState([]);
-  const [liked, setLiked] = useState([]);
+  const [posts, setPosts] = useState([]);
   const [active, setActive] = useState(null);
-  const [menu, setMenu] = useState(false);
-  const [showWrite, setShowWrite] = useState(false);
-  const [showAuth, setShowAuth] = useState(false);
-  const [authMode, setAuthMode] = useState('login');
+
   const [user, setUser] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem('slhub_user'));
+      return JSON.parse(localStorage.getItem('slhub_user')) || null;
     } catch {
       return null;
     }
   });
-  const [posts, setPosts] = useState([]);
+
+  const [saved, setSaved] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('slhub_saved')) || [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [liked, setLiked] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('slhub_liked')) || [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState('');
+
+  const [showAuth, setShowAuth] = useState(false);
+  const [showWrite, setShowWrite] = useState(false);
+  const [authMode, setAuthMode] = useState('login');
+
+  const [auth, setAuth] = useState({
+    name: '',
+    email: '',
+    password: ''
+  });
+
   const [draft, setDraft] = useState({
     title: '',
     category: 'Technology',
     excerpt: '',
     content: ''
   });
-  const [auth, setAuth] = useState({
-    name: '',
-    email: '',
-    password: ''
-  });
-  const [loading, setLoading] = useState(true);
-  const [busy, setBusy] = useState(false);
-  const [notice, setNotice] = useState('');
 
-  const loadPosts = async () => {
+  const [pending, setPending] = useState([]);
+  const [showAdmin, setShowAdmin] = useState(false);
+
+  async function loadPosts() {
+    setLoading(true);
+
     try {
       const data = await request('/articles');
       setPosts(Array.isArray(data) ? data.map(formatArticle) : []);
-      setNotice('');
-    } catch (e) {
-      setNotice('Could not reach the SLHUB API. Please check the backend and database connection.');
+    } catch (error) {
+      setNotice(error.message);
     } finally {
       setLoading(false);
     }
-  };
+  }
+
+  async function loadPending() {
+    if (user?.role !== 'admin') return;
+
+    try {
+      const data = await request('/admin/pending');
+      setPending(Array.isArray(data) ? data : []);
+    } catch (error) {
+      setNotice(error.message);
+    }
+  }
 
   useEffect(() => {
     loadPosts();
   }, []);
 
+  useEffect(() => {
+    if (user?.role === 'admin') loadPending();
+  }, [user]);
+
+  useEffect(() => {
+    localStorage.setItem('slhub_saved', JSON.stringify(saved));
+  }, [saved]);
+
+  useEffect(() => {
+    localStorage.setItem('slhub_liked', JSON.stringify(liked));
+  }, [liked]);
+
   const filtered = useMemo(() => {
-    return posts.filter((s) =>
-      (category === 'All' || s.cat.toLowerCase() === category.toLowerCase()) &&
-      `${s.title} ${s.desc} ${s.cat}`.toLowerCase().includes(query.toLowerCase())
+    return posts.filter((post) => {
+      const categoryMatch =
+        category === 'All' ||
+        post.cat.toLowerCase() === category.toLowerCase();
+
+      const searchMatch =
+        `${post.title} ${post.desc} ${post.cat} ${post.author}`
+          .toLowerCase()
+          .includes(query.toLowerCase());
+
+      return categoryMatch && searchMatch;
+    });
+  }, [posts, category, query]);
+
+  function toggleItem(list, setter, id) {
+    setter((current) =>
+      current.includes(id)
+        ? current.filter((item) => item !== id)
+        : [...current, id]
     );
-  }, [category, query, posts]);
+  }
 
-  const toggle = (arr, set, id) => {
-    set(arr.includes(id) ? arr.filter((x) => x !== id) : [...arr, id]);
-  };
-
-  async function submitAuth(e) {
-    e.preventDefault();
+  async function submitAuth(event) {
+    event.preventDefault();
     setBusy(true);
 
     try {
-      const path = authMode === 'login' ? '/auth/login' : '/auth/register';
+      const path =
+        authMode === 'login'
+          ? '/auth/login'
+          : '/auth/register';
+
       const data = await request(path, {
         method: 'POST',
         body: JSON.stringify(auth)
       });
 
       if (authMode === 'register') {
-        setNotice('Account created. Please log in.');
+        setNotice('Account created. Please sign in.');
         setAuthMode('login');
+        setAuth((current) => ({
+          ...current,
+          password: ''
+        }));
       } else {
         localStorage.setItem('slhub_token', data.token);
         localStorage.setItem('slhub_user', JSON.stringify(data.user));
+
         setUser(data.user);
         setShowAuth(false);
-        setNotice(`Welcome, ${data.user.name}!`);
+        setAuth({ name: '', email: '', password: '' });
+        setNotice(`Welcome to SLHUB, ${data.user.name}!`);
       }
-    } catch (e) {
-      setNotice(e.message);
+    } catch (error) {
+      setNotice(error.message);
     } finally {
       setBusy(false);
     }
@@ -131,11 +212,12 @@ function App() {
     localStorage.removeItem('slhub_token');
     localStorage.removeItem('slhub_user');
     setUser(null);
+    setPending([]);
     setNotice('You have been logged out.');
   }
 
-  async function publish(e) {
-    e.preventDefault();
+  async function publish(event) {
+    event.preventDefault();
 
     if (!user) {
       setShowWrite(false);
@@ -146,7 +228,7 @@ function App() {
     setBusy(true);
 
     try {
-      await request('/articles', {
+      const data = await request('/articles', {
         method: 'POST',
         body: JSON.stringify({
           title: draft.title,
@@ -164,17 +246,42 @@ function App() {
       });
 
       setShowWrite(false);
-      setNotice(
-        user.role === 'admin'
-          ? 'Your story is published.'
-          : 'Your story was submitted for admin review.'
-      );
+      setNotice(data.message || 'Your story was submitted.');
 
       await loadPosts();
-    } catch (e) {
-      setNotice(e.message);
+    } catch (error) {
+      setNotice(error.message);
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function reviewArticle(id, status) {
+    try {
+      await request(`/admin/articles/${id}/status`, {
+        method: 'PATCH',
+        body: JSON.stringify({ status })
+      });
+
+      setNotice(
+        status === 'published'
+          ? 'Story approved and published.'
+          : 'Story rejected.'
+      );
+
+      await loadPending();
+      await loadPosts();
+    } catch (error) {
+      setNotice(error.message);
+    }
+  }
+
+  function openWrite() {
+    if (!user) {
+      setAuthMode('login');
+      setShowAuth(true);
+    } else {
+      setShowWrite(true);
     }
   }
 
@@ -194,9 +301,9 @@ function App() {
         </a>
 
         <nav className={menu ? 'nav-links open' : 'nav-links'}>
-          <a href="#discover" onClick={() => setActive(null)}>Discover</a>
-          <a href="#categories">Categories</a>
-          <a href="#writers">Writers</a>
+          <a href="#discover" onClick={() => setMenu(false)}>Discover</a>
+          <a href="#categories" onClick={() => setMenu(false)}>Categories</a>
+          <a href="#writers" onClick={() => setMenu(false)}>Writers</a>
         </nav>
 
         <div className="nav-actions">
@@ -204,15 +311,15 @@ function App() {
             <Search size={17} />
             <input
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(event) => setQuery(event.target.value)}
               placeholder="Search stories..."
             />
           </label>
 
           <button
             className="icon-btn"
-            aria-label="Toggle theme"
             onClick={() => setDark(!dark)}
+            aria-label="Toggle theme"
           >
             {dark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
@@ -220,7 +327,7 @@ function App() {
           {user ? (
             <>
               <span className="user-label">{user.name}</span>
-              <button className="icon-btn" title="Log out" onClick={logout}>
+              <button className="icon-btn" onClick={logout} title="Log out">
                 <LogOut size={17} />
               </button>
             </>
@@ -236,10 +343,7 @@ function App() {
             </button>
           )}
 
-          <button
-            className="write-btn"
-            onClick={() => user ? setShowWrite(true) : setShowAuth(true)}
-          >
+          <button className="write-btn" onClick={openWrite}>
             <PenLine size={16} /> Write
           </button>
 
@@ -274,10 +378,12 @@ function App() {
             <p>{active.desc}</p>
 
             <div className="byline">
-              <span className="avatar">{active.author[0]}</span>
+              <span className="avatar">
+                {active.author.charAt(0).toUpperCase()}
+              </span>
               <div>
                 <b>{active.author}</b>
-                <small>{active.date} · {active.time}</small>
+                <small>{active.date}</small>
               </div>
             </div>
           </div>
@@ -290,12 +396,15 @@ function App() {
           <article className="article-copy">
             <p className="lead">{active.desc}</p>
 
-            {(active.content || '').split('\n').filter(Boolean).map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
+            {(active.content || '')
+              .split('\n')
+              .filter(Boolean)
+              .map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
 
             <div className="article-actions">
-              <button onClick={() => toggle(liked, setLiked, active.id)}>
+              <button onClick={() => toggleItem(liked, setLiked, active.id)}>
                 <Heart
                   size={17}
                   fill={liked.includes(active.id) ? 'currentColor' : 'none'}
@@ -303,7 +412,7 @@ function App() {
                 {liked.includes(active.id) ? 'Liked' : 'Like story'}
               </button>
 
-              <button onClick={() => toggle(saved, setSaved, active.id)}>
+              <button onClick={() => toggleItem(saved, setSaved, active.id)}>
                 <Bookmark
                   size={17}
                   fill={saved.includes(active.id) ? 'currentColor' : 'none'}
@@ -314,41 +423,264 @@ function App() {
           </article>
         </main>
       ) : (
-        <>
-          <main>
-            <section className="hero">
-              <div className="hero-copy">
-                <div className="pill">
-                  <Sparkles size={14} /> A home for curious minds
+        <main>
+          <section className="hero">
+            <div className="hero-copy">
+              <div className="pill">
+                <Sparkles size={14} />
+                A home for curious minds
+              </div>
+
+              <h1>
+                Ideas worth
+                <br />
+                <span>sharing.</span> Stories
+                <br />
+                worth reading.
+              </h1>
+
+              <p>
+                Discover fresh perspectives on technology, culture,
+                gaming, learning and everything in between.
+              </p>
+
+              <div className="hero-cta">
+                <a href="#discover" className="primary-btn">
+                  Explore stories <ArrowUpRight size={17} />
+                </a>
+
+                <button className="text-btn" onClick={openWrite}>
+                  Start writing <ChevronRight size={16} />
+                </button>
+              </div>
+
+              <div className="hero-stats">
+                <div>
+                  <b>{posts.length}</b>
+                  <small>Published stories</small>
                 </div>
+                <div>
+                  <b>7</b>
+                  <small>Curious categories</small>
+                </div>
+                <div>
+                  <b>∞</b>
+                  <small>New perspectives</small>
+                </div>
+              </div>
+            </div>
 
-                <h1>
-                  Ideas worth<br />
-                  <span>sharing.</span> Stories<br />
-                  worth reading.
-                </h1>
+            <div className="hero-visual">
+              <div className="orbit orbit-one"></div>
+              <div className="orbit orbit-two"></div>
+              <div className="visual-glow"></div>
 
-                <p>
-                  Discover fresh perspectives on technology, culture, gaming,
-                  learning and everything in between.
-                </p>
+              <div className="floating-card card-top">
+                <span>✦</span>
+                <div>
+                  <b>Think freely.</b>
+                  <small>Explore new ideas</small>
+                </div>
+              </div>
 
-                <div className="hero-cta">
-                  <a href="#discover" className="primary-btn">
-                    Explore stories <ArrowUpRight size={17} />
-                  </a>
+              <div className="visual-core">
+                <span>SL</span>
+                <small>STORIES<br />LIVE HERE</small>
+              </div>
 
-                  <button
-                    className="text-btn"
-                    onClick={() => user ? setShowWrite(true) : setShowAuth(true)}
+              <div className="floating-card card-bottom">
+                <Flame size={18} />
+                <div>
+                  <b>Fresh perspectives</b>
+                  <small>Every day, every topic</small>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="category-strip" id="categories">
+            <div className="section-kicker">FIND YOUR INTEREST</div>
+
+            <div className="cat-list">
+              {cats.map((item) => (
+                <button
+                  key={item}
+                  className={category === item ? 'cat active' : 'cat'}
+                  onClick={() => setCategory(item)}
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <section className="stories-section" id="discover">
+            <div className="section-heading">
+              <div>
+                <div className="section-kicker">
+                  <span className="live-dot"></span>
+                  THE SLHUB EDIT
+                </div>
+                <h2>
+                  {category === 'All'
+                    ? 'Stories for the curious.'
+                    : `${category} stories.`}
+                </h2>
+                <p>Published stories from the SLHUB community.</p>
+              </div>
+
+              <div className="sort-note">
+                <Layers size={16} /> Latest stories
+              </div>
+            </div>
+
+            {loading ? (
+              <div className="empty">Loading stories from SLHUB...</div>
+            ) : filtered.length === 0 ? (
+              <div className="empty">
+                <Sparkles size={25} />
+                <h3>No stories found</h3>
+                <p>Try another category or search term.</p>
+              </div>
+            ) : (
+              <div className="story-grid">
+                {filtered.map((story, index) => (
+                  <div
+                    className={`story-card ${index === 0 ? 'featured' : ''}`}
+                    key={story.id}
                   >
-                    Start writing <ChevronRight size={16} />
-                  </button>
-                </div>
+                    <button
+                      className={`story-art ${story.color}`}
+                      onClick={() => setActive(story)}
+                      aria-label={`Read ${story.title}`}
+                    >
+                      <span className="art-symbol">{story.emoji}</span>
+                      <span className="art-tag">{story.tag}</span>
+                      <ArrowUpRight className="art-arrow" size={20} />
+                    </button>
 
-                <div className="hero-stats">
-                  <div>
-                    <b>{posts.length}</b>
+                    <div className="story-content">
+                      <span className="eyebrow">{story.cat}</span>
+
+                      <button
+                        className="story-title"
+                        onClick={() => setActive(story)}
+                      >
+                        {story.title}
+                      </button>
+
+                      <p>{story.desc}</p>
+
+                      <div className="story-meta">
+                        <span className="mini-avatar">
+                          {story.author.charAt(0).toUpperCase()}
+                        </span>
+                        <b>{story.author}</b>
+                        <span>·</span>
+                        <span>{story.date}</span>
+
+                        <div className="meta-actions">
+                          <button
+                            onClick={() =>
+                              toggleItem(liked, setLiked, story.id)
+                            }
+                            aria-label="Like story"
+                          >
+                            <Heart
+                              size={16}
+                              fill={
+                                liked.includes(story.id)
+                                  ? 'currentColor'
+                                  : 'none'
+                              }
+                            />
+                          </button>
+
+                          <button
+                            onClick={() =>
+                              toggleItem(saved, setSaved, story.id)
+                            }
+                            aria-label="Save story"
+                          >
+                            <Bookmark
+                              size={16}
+                              fill={
+                                saved.includes(story.id)
+                                  ? 'currentColor'
+                                  : 'none'
+                              }
+                            />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+
+          {user?.role === 'admin' && (
+            <section className="admin-section">
+              <button
+                className="admin-toggle"
+                onClick={() => setShowAdmin(!showAdmin)}
+              >
+                <Shield size={18} />
+                Admin review
+                <span>{pending.length} pending</span>
+                <ChevronRight size={17} />
+              </button>
+
+              {showAdmin && (
+                <div className="pending-list">
+                  {pending.length === 0 ? (
+                    <p>No stories are waiting for review.</p>
+                  ) : (
+                    pending.map((article) => (
+                      <div className="pending-card" key={article._id}>
+                        <div>
+                          <b>{article.title}</b>
+                          <p>
+                            By {article.author?.name || 'Unknown writer'}
+                          </p>
+                          <small>{article.category}</small>
+                        </div>
+
+                        <div className="review-actions">
+                          <button
+                            className="approve-btn"
+                            onClick={() =>
+                              reviewArticle(article._id, 'published')
+                            }
+                          >
+                            <Check size={16} /> Approve
+                          </button>
+
+                          <button
+                            className="reject-btn"
+                            onClick={() =>
+                              reviewArticle(article._id, 'rejected')
+                            }
+                          >
+                            <X size={16} /> Reject
+                          </button>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+              )}
+            </section>
+          )}
+
+          <section className="writer-banner" id="writers">
+            <div className="writer-icon">
+              <PenLine size={25} />
+            </div>
+            <div>
+              <span className="section-kicker">YOUR VOICE MATTERS</span>
+              <h2>Have a story to osts.length}</b>
                     <small>Published stories</small>
                   </div>
                   <div>
