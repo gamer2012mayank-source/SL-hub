@@ -127,7 +127,6 @@ export default function App() {
   const [pending, setPending] = useState([]);
 
   useEffect(() => {
-  useEffect(() => {
   if (!authOpen || authMode !== 'login') return;
 
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
