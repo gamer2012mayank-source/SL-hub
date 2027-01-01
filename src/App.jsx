@@ -140,6 +140,7 @@ export default function App() {
   });
   const [adminOpen, setAdminOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [activeView, setActiveView] = useState('home');
   const [pending, setPending] = useState([]);
 
   useEffect(() => {
