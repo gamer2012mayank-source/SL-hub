@@ -144,13 +144,37 @@ export default function Profile({ user, dark, request, onUserUpdate, onBack }) {
 
       <section className="profile-card">
         <div className="profile-heading">
-          <div className="profile-avatar">
-            {profile.avatar ? (
-              <img src={profile.avatar} alt="Profile" />
-            ) : (
-              <User size={42} />
-            )}
-          </div>
+          <div className="profile-avatar-wrapper">
+  <button
+    type="button"
+    className="profile-avatar profile-avatar-selector"
+    onClick={() => fileInputRef.current?.click()}
+    disabled={uploadingAvatar}
+    title="Change profile picture"
+  >
+    {profile.avatar ? (
+      <img src={profile.avatar} alt="Profile" />
+    ) : (
+      <User size={42} />
+    )}
+
+    <span className="profile-avatar-camera">
+      <Camera size={17} />
+    </span>
+
+    {uploadingAvatar && (
+      <span className="profile-avatar-loading">Uploading...</span>
+    )}
+  </button>
+
+  <input
+    ref={fileInputRef}
+    type="file"
+    accept="image/*"
+    hidden
+    onChange={uploadAvatar}
+  />
+</div>
 
           <div className="profile-details">
             <h1>{profile.username ? `@${profile.username}` : profile.name}</h1>
