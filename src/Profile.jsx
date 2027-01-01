@@ -5,6 +5,10 @@ import { ArrowLeft, Edit3, Save, X, BookOpen, User, Camera, Trash2 } from 'lucid
 export default function Profile({ user, dark, request, onUserUpdate, onBack }) {
   const fileInputRef = React.useRef(null);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
+  const [cropImage, setCropImage] = useState(null);
+const [crop, setCrop] = useState({ x: 0, y: 0 });
+const [zoom, setZoom] = useState(1);
+const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
   const [profile, setProfile] = useState(null);
   const [articles, setArticles] = useState([]);
   const [editing, setEditing] = useState(false);
