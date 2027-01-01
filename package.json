@@ -24,6 +24,8 @@
     "jsonwebtoken": "latest",
     "helmet": "latest",
     "express-rate-limit": "latest",
-    "google-auth-library": "latest"
+    "google-auth-library": "latest",
+    "cloudinary": "latest",
+    "multer": "latest"
   }
 }
