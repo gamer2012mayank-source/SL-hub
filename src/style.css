@@ -1438,3 +1438,51 @@ footer > span:last-child {
     display: flex;
   }
 }
+
+  /* MOBILE SIDEBAR */
+@media (max-width: 900px) {
+  .insta-sidebar {
+    display: none;
+  }
+
+  .app {
+    padding-left: 0;
+    padding-bottom: 75px;
+  }
+}
+
+/* MOBILE BOTTOM NAVIGATION */
+@media (max-width: 600px) {
+  .insta-sidebar {
+    display: flex;
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 66px;
+    padding: 5px 12px;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    gap: 4px;
+    border-right: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .insta-logo,
+  .side-link span {
+    display: none;
+  }
+
+  .side-link {
+    width: 48px;
+    min-height: 48px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .side-link:hover {
+    transform: none;
+  }
+}
