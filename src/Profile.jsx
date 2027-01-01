@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import Cropper from 'react-easy-crop';
 import { ArrowLeft, Edit3, Save, X, BookOpen, User, Camera, Trash2 } from 'lucide-react';
 
 export default function Profile({ user, dark, request, onUserUpdate, onBack }) {
