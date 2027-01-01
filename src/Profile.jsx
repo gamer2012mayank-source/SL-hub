@@ -1,6 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import Cropper from 'react-easy-crop';
-import { ArrowLeft, Edit3, Save, X, BookOpen, User, Camera, Trash2 } from 'lucide-react';
+import {
+  ArrowLeft,
+  Edit3,
+  Save,
+  X,
+  BookOpen,
+  User,
+  Camera
+} from 'lucide-react';
 
 async function getCroppedImage(imageSrc, pixelCrop) {
   const image = new Image();
@@ -30,19 +38,32 @@ async function getCroppedImage(imageSrc, pixelCrop) {
   );
 
   return new Promise((resolve, reject) => {
-    canvas.toBlob(blob => {
-      if (blob) resolve(blob);
-      else reject(new Error('Image cropping failed.'));
-    }, 'image/jpeg', 0.9);
+    canvas.toBlob(
+      blob => {
+        if (blob) resolve(blob);
+        else reject(new Error('Image cropping failed.'));
+      },
+      'image/jpeg',
+      0.9
+    );
   });
 }
-export default function Profile({ user, dark, request, onUserUpdate, onBack }) {
+
+export default function Profile({
+  user,
+  dark,
+  request,
+  onUserUpdate,
+  onBack
+}) {
   const fileInputRef = React.useRef(null);
+
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
   const [cropImage, setCropImage] = useState(null);
-const [crop, setCrop] = useState({ x: 0, y: 0 });
-const [zoom, setZoom] = useState(1);
-const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
+  const [crop, setCrop] = useState({ x: 0, y: 0 });
+  const [zoom, setZoom] = useState(1);
+  const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
+
   const [profile, setProfile] = useState(null);
   const [articles, setArticles] = useState([]);
   const [editing, setEditing] = useState(false);
@@ -106,216 +127,95 @@ const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
     }
   }
 
+  // SELECT PROFILE IMAGE
   function uploadAvatar(event) {
-  const file = event.target.files?.[0];
-  if (!file) return;
+    const file = event.target.files?.[0];
 
-  if (!file.type.startsWith('image/')) {
-    setError('Please select an image file.');
-    event.target.value = '';
-    return;
-  }
+    if (!file) return;
 
-  if (file.size > 20 * 1024 * 1024) {
-    setError('Image must be smaller than 20 MB.');
-    event.target.value = '';
-    return;
-  }
-
-  const reader = new FileReader();
-
-  reader.onload = () => {
-    setCropImage(reader.result);
-    setCrop({ x: 0, y: 0 });
-    setZoom(1);
-    setCroppedAreaPixels(null);
-  };
-
-  reader.onerror = () => {
-    setError('Could not read this image.');
-  };
-
-  reader.readAsDataURL(file);
-  event.target.value = '';
-}
-
-function onCropComplete(_, croppedPixels) {
-  setCroppedAreaPixels(croppedPixels);
-}
-
-async function saveCroppedAvatar() {
-  if (!cropImage || !croppedAreaPixels) {
-    setError('Please adjust your image first.');
-    return;
-  }
-
-  try {
-    setUploadingAvatar(true);
-    setError('');
-
-    const croppedBlob = await getCroppedImage(
-      cropImage,
-      croppedAreaPixels
-    );
-
-    const formData = new FormData();
-
-    formData.append(
-      'avatar',
-      croppedBlob,
-      'profile-picture.jpg'
-    );
-
-    const data = await request('/profile/avatar', {
-      method: 'POST',
-      body: formData
-    });
-
-    setProfile(data.user);
-
-    setForm(current => ({
-      ...current,
-      avatar: data.user.avatar || ''
-    }));
-
-    onUserUpdate(data.user);
-
-    setCropImage(null);
-    setCrop({ x: 0, y: 0 });
-    setZoom(1);
-
-  } catch (err) {
-    setError(err.message || 'Could not upload profile picture.');
-  } finally {
-    setUploadingAvatar(false);
-  }
-}
-
-  try {
-    setUploadingAvatar(true);
-    setError('');
-
-    const croppedBlob = await getCroppedImage(
-      cropImage,
-      croppedAreaPixels
-    );
-
-    const formData = new FormData();
-
-    formData.append(
-      'avatar',
-      croppedBlob,
-      'profile-picture.jpg'
-    );
-
-    const data = await request('/profile/avatar', {
-      method: 'POST',
-      body: formData
-    });
-
-    setProfile(data.user);
-
-    setForm(current => ({
-      ...current,
-      avatar: data.user.avatar || ''
-    }));
-
-    onUserUpdate(data.user);
-
-    setCropImage(null);
-    setCrop({ x: 0, y: 0 });
-    setZoom(1);
-
-  } catch (err) {
-    setError(err.message || 'Could not upload profile picture.');
-  } finally {
-    setUploadingAvatar(false);
-  }
+    if (!file.type.startsWith('image/')) {
+      setError('Please select an image file.');
+      event.target.value = '';
+      return;
     }
 
-  try {
-    setUploadingAvatar(true);
-    setError('');
-
-    const croppedBlob = await getCroppedImage(
-      cropImage,
-      croppedAreaPixels
-    );
-
-    const formData = new FormData();
-
-    formData.append(
-      'avatar',
-      croppedBlob,
-      'profile-picture.jpg'
-    );
-
-    const data = await request('/profile/avatar', {
-      method: 'POST',
-      body: formData
-    });
-
-    setProfile(data.user);
-
-    setForm(current => ({
-      ...current,
-      avatar: data.user.avatar || ''
-    }));
-
-    onUserUpdate(data.user);
-    setCropImage(null);
-    setCrop({ x: 0, y: 0 });
-    setZoom(1);
-
-  } catch (err) {
-    setError(err.message || 'Could not save profile picture.');
-  } finally {
-    setUploadingAvatar(false);
-  }
+    if (file.size > 20 * 1024 * 1024) {
+      setError('Image must be smaller than 20 MB.');
+      event.target.value = '';
+      return;
     }
 
-  if (!file.type.startsWith('image/')) {
-    setError('Please select an image file.');
-    return;
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      setCropImage(reader.result);
+      setCrop({ x: 0, y: 0 });
+      setZoom(1);
+      setCroppedAreaPixels(null);
+    };
+
+    reader.onerror = () => {
+      setError('Could not read this image.');
+    };
+
+    reader.readAsDataURL(file);
+    event.target.value = '';
   }
 
-  if (file.size > 20 * 1024 * 1024) {
-    setError('Image must be smaller than 20 MB.');
-    return;
+  // CROP COMPLETION
+  function onCropComplete(_, croppedPixels) {
+    setCroppedAreaPixels(croppedPixels);
   }
 
-  const reader = new FileReader();
+  // SAVE CROPPED PROFILE IMAGE
+  async function saveCroppedAvatar() {
+    if (!cropImage || !croppedAreaPixels) {
+      setError('Please adjust your image first.');
+      return;
+    }
 
-  reader.onload = () => {
-    setCropImage(reader.result);
-    setCrop({ x: 0, y: 0 });
-    setZoom(1);
-    setCroppedAreaPixels(null);
-  };
+    try {
+      setUploadingAvatar(true);
+      setError('');
 
-  reader.onerror = () => {
-    setError('Could not read this image.');
-  };
+      const croppedBlob = await getCroppedImage(
+        cropImage,
+        croppedAreaPixels
+      );
 
-  reader.readAsDataURL(file);
-  event.target.value = '';
-  }
+      const formData = new FormData();
+
+      formData.append(
+        'avatar',
+        croppedBlob,
+        'profile-picture.jpg'
+      );
+
+      const data = await request('/profile/avatar', {
+        method: 'POST',
+        body: formData
+      });
 
       setProfile(data.user);
+
       setForm(current => ({
         ...current,
         avatar: data.user.avatar || ''
       }));
 
       onUserUpdate(data.user);
+
+      setCropImage(null);
+      setCrop({ x: 0, y: 0 });
+      setZoom(1);
+
     } catch (err) {
       setError(err.message || 'Could not upload profile picture.');
     } finally {
       setUploadingAvatar(false);
-      event.target.value = '';
     }
   }
-  
+
   const pageStyle = {
     minHeight: '80vh',
     padding: '35px 6%',
@@ -352,47 +252,65 @@ async function saveCroppedAvatar() {
 
       <section className="profile-card">
         <div className="profile-heading">
+
+          {/* PROFILE PICTURE */}
           <div className="profile-avatar-wrapper">
-  <button
-    type="button"
-    className="profile-avatar profile-avatar-selector"
-    onClick={() => fileInputRef.current?.click()}
-    disabled={uploadingAvatar}
-    title="Change profile picture"
-  >
-    {profile.avatar ? (
-      <img src={profile.avatar} alt="Profile" />
-    ) : (
-      <User size={42} />
-    )}
+            <button
+              type="button"
+              className="profile-avatar profile-avatar-selector"
+              onClick={() => fileInputRef.current?.click()}
+              disabled={uploadingAvatar}
+              title="Change profile picture"
+            >
+              {profile.avatar ? (
+                <img src={profile.avatar} alt="Profile" />
+              ) : (
+                <User size={42} />
+              )}
 
-    <span className="profile-avatar-camera">
-      <Camera size={17} />
-    </span>
+              <span className="profile-avatar-camera">
+                <Camera size={17} />
+              </span>
 
-    {uploadingAvatar && (
-      <span className="profile-avatar-loading">Uploading...</span>
-    )}
-  </button>
+              {uploadingAvatar && (
+                <span className="profile-avatar-loading">
+                  Uploading...
+                </span>
+              )}
+            </button>
 
-  <input
-    ref={fileInputRef}
-    type="file"
-    accept="image/*"
-    hidden
-    onChange={uploadAvatar}
-  />
-</div>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              hidden
+              onChange={uploadAvatar}
+            />
+          </div>
 
           <div className="profile-details">
-            <h1>{profile.username ? `@${profile.username}` : profile.name}</h1>
+            <h1>
+              {profile.username
+                ? `@${profile.username}`
+                : profile.name}
+            </h1>
+
             <h2>{profile.name}</h2>
+
             <p>{profile.bio || 'No bio added yet.'}</p>
 
             <div className="profile-stats">
-              <span><strong>{articles.length}</strong> Posts</span>
-              <span><strong>0</strong> Followers</span>
-              <span><strong>0</strong> Following</span>
+              <span>
+                <strong>{articles.length}</strong> Posts
+              </span>
+
+              <span>
+                <strong>0</strong> Followers
+              </span>
+
+              <span>
+                <strong>0</strong> Following
+              </span>
             </div>
 
             <button
@@ -405,16 +323,23 @@ async function saveCroppedAvatar() {
           </div>
         </div>
 
-        {error && <p className="profile-error">{error}</p>}
+        {error && (
+          <p className="profile-error">{error}</p>
+        )}
 
         {editing && (
-          <form className="profile-edit-form" onSubmit={saveProfile}>
+          <form
+            className="profile-edit-form"
+            onSubmit={saveProfile}
+          >
             <label>
               Name
               <input
                 value={form.name}
                 maxLength={60}
-                onChange={e => setForm({ ...form, name: e.target.value })}
+                onChange={e =>
+                  setForm({ ...form, name: e.target.value })
+                }
                 required
               />
             </label>
@@ -424,7 +349,9 @@ async function saveCroppedAvatar() {
               <input
                 value={form.username}
                 maxLength={20}
-                onChange={e => setForm({ ...form, username: e.target.value })}
+                onChange={e =>
+                  setForm({ ...form, username: e.target.value })
+                }
                 placeholder="your_username"
                 required
               />
@@ -435,7 +362,9 @@ async function saveCroppedAvatar() {
               <textarea
                 value={form.bio}
                 maxLength={160}
-                onChange={e => setForm({ ...form, bio: e.target.value })}
+                onChange={e =>
+                  setForm({ ...form, bio: e.target.value })
+                }
                 placeholder="Tell everyone about yourself..."
               />
             </label>
@@ -448,75 +377,87 @@ async function saveCroppedAvatar() {
         )}
       </section>
 
-{cropImage && (
-  <div className="avatar-crop-overlay">
-    <div className="avatar-crop-modal">
-      <div className="avatar-crop-header">
-        <button
-          type="button"
-          onClick={() => setCropImage(null)}
-          disabled={uploadingAvatar}
-        >
-          Cancel
-        </button>
+      {/* INSTAGRAM STYLE CROP EDITOR */}
+      {cropImage && (
+        <div className="avatar-crop-overlay">
+          <div className="avatar-crop-modal">
 
-        <h2>Adjust Profile Photo</h2>
+            <div className="avatar-crop-header">
+              <button
+                type="button"
+                onClick={() => setCropImage(null)}
+                disabled={uploadingAvatar}
+              >
+                Cancel
+              </button>
 
-        <button
-          type="button"
-          onClick={saveCroppedAvatar}
-          disabled={uploadingAvatar || !croppedAreaPixels}
-        >
-          {uploadingAvatar ? 'Saving...' : 'Save'}
-        </button>
-      </div>
+              <h2>Adjust Profile Photo</h2>
 
-      <div className="avatar-crop-area">
-        <Cropper
-          image={cropImage}
-          crop={crop}
-          zoom={zoom}
-          aspect={1}
-          cropShape="round"
-          showGrid={false}
-          onCropChange={setCrop}
-          onZoomChange={setZoom}
-          onCropComplete={onCropComplete}
-        />
-      </div>
+              <button
+                type="button"
+                onClick={saveCroppedAvatar}
+                disabled={uploadingAvatar || !croppedAreaPixels}
+              >
+                {uploadingAvatar ? 'Saving...' : 'Save'}
+              </button>
+            </div>
 
-      <div className="avatar-crop-zoom">
-        <span>−</span>
-        <input
-          type="range"
-          min={1}
-          max={3}
-          step={0.01}
-          value={zoom}
-          onChange={e => setZoom(Number(e.target.value))}
-        />
-        <span>+</span>
-      </div>
+            <div className="avatar-crop-area">
+              <Cropper
+                image={cropImage}
+                crop={crop}
+                zoom={zoom}
+                aspect={1}
+                cropShape="round"
+                showGrid={false}
+                onCropChange={setCrop}
+                onZoomChange={setZoom}
+                onCropComplete={onCropComplete}
+              />
+            </div>
 
-      <p className="avatar-crop-hint">
-        Drag to reposition · Pinch or slide to zoom
-      </p>
-    </div>
-  </div>
-)}
-      
+            <div className="avatar-crop-zoom">
+              <span>−</span>
+
+              <input
+                type="range"
+                min={1}
+                max={3}
+                step={0.01}
+                value={zoom}
+                onChange={e => setZoom(Number(e.target.value))}
+              />
+
+              <span>+</span>
+            </div>
+
+            <p className="avatar-crop-hint">
+              Drag to reposition · Pinch or slide to zoom
+            </p>
+          </div>
+        </div>
+      )}
+
       <section className="profile-posts">
-        <h2><BookOpen size={21} /> Published Stories</h2>
+        <h2>
+          <BookOpen size={21} /> Published Stories
+        </h2>
 
         {articles.length === 0 ? (
-          <p className="profile-empty">You haven't published any stories yet.</p>
+          <p className="profile-empty">
+            You haven't published any stories yet.
+          </p>
         ) : (
           <div className="profile-post-grid">
             {articles.map(article => (
-              <article className="profile-post" key={article._id}>
+              <article
+                className="profile-post"
+                key={article._id}
+              >
                 {article.coverImage && (
                   <img src={article.coverImage} alt="" />
                 )}
+
                 <div>
                   <small>{article.category || 'Story'}</small>
                   <h3>{article.title}</h3>
