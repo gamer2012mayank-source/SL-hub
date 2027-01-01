@@ -249,19 +249,18 @@ a {
 /* INSTAGRAM-STYLE DESKTOP SIDEBAR */
 .insta-sidebar {
   position: fixed;
-  z-index: 10;
-  top: 72px;
+  z-index: 30;
+  top: 0;
   bottom: 0;
-  height: calc(100vh - 72px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
   left: 0;
   width: 235px;
+  height: 100vh;
   padding: 22px 13px;
   display: flex;
   flex-direction: column;
   gap: 7px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--bg);
   border-right: 1px solid var(--line);
 }
