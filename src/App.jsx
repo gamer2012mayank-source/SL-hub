@@ -2,7 +2,9 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   Search, Menu, ArrowUpRight, Heart, Bookmark, PenLine,
   ChevronLeft, Sun, Moon, Sparkles, Flame, Layers, X,
-  LogIn, LogOut, Check, Shield, BookOpen, Clock3, Trash2
+  LogIn, LogOut, Check, Shield, BookOpen, Clock3, Trash2,
+  Home, Compass, PlusSquare, UserRound, BookmarkCheck,
+  MessageCircle, Bell
 } from 'lucide-react';
 import './style.css';
 import Profile from './Profile';
