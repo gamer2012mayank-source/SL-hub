@@ -19,10 +19,13 @@ async function getCroppedImage(imageSrc, pixelCrop) {
     image.onerror = reject;
   });
 
+  const naturalWidth = image.naturalWidth;
+  const naturalHeight = image.naturalHeight;
+
   const canvas = document.createElement('canvas');
 
-  canvas.width = pixelCrop.width;
-  canvas.height = pixelCrop.height;
+  canvas.width = Math.round(pixelCrop.width);
+  canvas.height = Math.round(pixelCrop.height);
 
   const ctx = canvas.getContext('2d');
 
@@ -35,10 +38,10 @@ async function getCroppedImage(imageSrc, pixelCrop) {
 
   ctx.drawImage(
     image,
-    pixelCrop.x,
-    pixelCrop.y,
-    pixelCrop.width,
-    pixelCrop.height,
+    Math.round(pixelCrop.x),
+    Math.round(pixelCrop.y),
+    Math.round(pixelCrop.width),
+    Math.round(pixelCrop.height),
     0,
     0,
     canvas.width,
