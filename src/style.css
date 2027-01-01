@@ -494,6 +494,7 @@ profile-post-grid {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 12px
+}
 
 .post-avatar {
   width: 36px;
