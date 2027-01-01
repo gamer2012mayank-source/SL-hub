@@ -39,15 +39,11 @@ export default function profileRoutes(app, User, Article, auth) {
             folder: 'sl-hub/avatars',
             resource_type: 'image',
             transformation: [
-              {
-                width: 500,
-                height: 500,
-                crop: 'fill',
-                gravity: 'auto',
-                quality: 'auto',
-                fetch_format: 'auto'
-              }
-            ]
+  {
+    quality: 'auto',
+    fetch_format: 'auto'
+  }
+]
           },
           (error, result) => {
             if (error) reject(error);
