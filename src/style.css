@@ -1528,129 +1528,60 @@ footer > span:last-child {
   }
 
   .side-link:hover {
-    transform: none;
-  }
-}
-
-  /* MOBILE TOP BAR ADJUSTMENTS */
-@media (max-width: 600px) {
-  .insta-topbar {
-    padding: 12px 16px;
-  }
-
-  .insta-topbar .nav-links {
-    display: none;
-  }
-
-  .insta-topbar .search {
-    max-width: 145px;
-  }
-
-  .insta-topbar .user-label {
-    display: none;
-  }
-
-  .insta-topbar .write-btn {
-    padding: 8px 10px;
-    font-size: 12px;
-  }
-}
-
-  /* EXPLORE VIEW */
-.app:has(.insta-sidebar) .stories-section {
-  max-width: 1100px;
-}
-
-.app:has(.insta-sidebar) .story-grid {
-  gap: 22px;
-}
-
-@media (min-width: 901px) {
-  .app:has(.insta-sidebar) .story-card {
-    border-radius: 16px;
-    overflow: hidden;
-  }
-}
-
-.app:has(.insta-sidebar) .story-art {
-  min-height: 220px;
-}
-
-  /* SOCIAL FEED LAYOUT */
-.stories-section {
+/* GOOGLE SIGN-IN BUTTON */
+.google-login-section {
   width: 100%;
-  max-width: 760px !important;
-  margin: 35px auto;
-}
-
-.story-grid {
-  display: flex !important;
+  margin-top: 18px;
+  display: flex;
   flex-direction: column;
-  gap: 24px !important;
+  align-items: center;
 }
 
-.story-card {
+.google-divider {
   width: 100%;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
-  background: var(--surface);
-}
-
-.story-art {
-  width: 100%;
-  min-height: 300px !important;
-  border-radius: 0 !important;
-}
-
-.story-content {
-  padding: 18px !important;
-}
-
-@media (max-width: 600px) {
-  .stories-section {
-    margin: 20px auto;
-    padding: 0 12px;
-  }
-
-  .story-art {
-    min-height: 240px !important;
-  }
-}
-
-  /* POST AUTHOR HEADER */
-.post-author {
   display: flex;
   align-items: center;
-  gap: 11px;
-  margin-bottom: 15px;
-}
-
-.post-avatar {
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #8b5cf6, #ec4899);
-  color: white;
-  font-size: 13px;
-  font-weight: 800;
-}
-
-.post-author div {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.post-author strong {
-  color: var(--text);
-  font-size: 14px;
-}
-
-.post-author small {
-  color: var(--muted);
+  gap: 12px;
+  margin-bottom: 16px;
+  color: #888;
   font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.google-divider::before,
+.google-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(128, 128, 128, 0.3);
+}
+
+.google-signin-button {
+  min-height: 44px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+}
+
+/* DELETE STORY BUTTON */
+.delete-story-btn {
+  color: #dc2626 !important;
+  border: 1px solid rgba(220, 38, 38, 0.35) !important;
+  background: rgba(220, 38, 38, 0.08) !important;
+  border-radius: 10px;
+  padding: 9px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.delete-story-btn:hover {
+  background: rgba(220, 38, 38, 0.16) !important;
+  transform: translateY(-1px);
 }
