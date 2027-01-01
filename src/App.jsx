@@ -554,8 +554,7 @@ export default function App() {
 </div>
           </article>
         </main>
-      ) : (
-              ) : profileOpen ? (
+            ) : profileOpen ? (
         <Profile
   user={user}
   dark={dark}
