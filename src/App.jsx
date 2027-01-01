@@ -534,7 +534,7 @@ useEffect(() => {
         </div>
       )}
 
-    <aside className="insta-sidebar">
+    <aside className={`insta-sidebar ${isSidebarCollapsed ? 'collapsed' : ''}`}>
   <a className="insta-logo" href="#top"
     onClick={() => {
       setActiveArticle(null);
