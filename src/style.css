@@ -1084,7 +1084,9 @@ footer > span:last-child {
 .profile-avatar img {
   width: 100%;
   height: 100%;
+  display: block;
   object-fit: cover;
+  border-radius: 50%;
 }
 
 .profile-details h1 {
