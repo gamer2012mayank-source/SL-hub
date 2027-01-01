@@ -1,4 +1,3 @@
-{variant="standard" id="62841" title="SLHUB Profile.jsx"}
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, Edit3, Save, X, BookOpen, User } from 'lucide-react';
 
