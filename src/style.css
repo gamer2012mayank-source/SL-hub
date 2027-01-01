@@ -1310,7 +1310,18 @@ footer > span:last-child {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  /* GOOGLE SIGN-IN BUTTON */
+  
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.delete-story-btn:hover {
+  background: rgba(220, 38, 38, 0.16) !important;
+  transform: translateY(-1px);
+}
+
+/* GOOGLE SIGN-IN BUTTON */
 .google-login-section {
   width: 100%;
   margin-top: 18px;
@@ -1347,6 +1358,3 @@ footer > span:last-child {
   align-items: center;
   overflow: visible;
 }
-  cursor: pointer;
-  font-weight: 600;
-  transition: 0.2s ease;
