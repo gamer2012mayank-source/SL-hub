@@ -732,7 +732,13 @@ export default function App() {
                       ) : displayArticles.length === 0 ? (
               <div className="empty">
                 <Layers size={28} />
-                <h3>{query || category !== 'All' ? 'No matching stories' : 'The first story starts here'}</h3>
+                <h3>
+  {activeView === 'saved'
+    ? 'No saved stories yet'
+    : query || category !== 'All'
+      ? 'No matching stories'
+      : 'The first story starts here'}
+</h3>
                 <p>
                   {query || category !== 'All'
                     ? 'Try a different search or choose another category.'
