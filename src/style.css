@@ -1493,3 +1493,24 @@ body.sidebar-collapsed .admin-anime-banner {
     width: 100%;
   }
 }
+
+/* MOBILE LAYOUT FIX */
+@media (max-width: 760px) {
+
+  /* Keep main content in place */
+  #top,
+  body.sidebar-collapsed #top {
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  /* Keep banner in place */
+  .admin-anime-banner,
+  body.sidebar-collapsed .admin-anime-banner {
+    margin-left: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+}
