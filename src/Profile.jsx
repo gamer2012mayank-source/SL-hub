@@ -76,6 +76,10 @@ const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
   const file = event.target.files?.[0];
   if (!file) return;
 
+    function onCropComplete(_, croppedPixels) {
+  setCroppedAreaPixels(croppedPixels);
+    }
+
   if (!file.type.startsWith('image/')) {
     setError('Please select an image file.');
     return;
