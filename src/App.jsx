@@ -691,7 +691,8 @@ export default function App() {
               </div>
             </div>
           </section>
-
+       )}
+          
           <section className="category-strip" id="categories">
             <div>
               <span className="section-kicker">EXPLORE BY INTEREST</span>
