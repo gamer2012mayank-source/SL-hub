@@ -652,7 +652,8 @@ export default function App() {
 />
       ) : (
         <main id="top">
-          <section className="hero">
+          {activeView === 'home' && (
+  <section className="hero">
             <div className="hero-copy">
               <span className="pill"><Sparkles size={14} /> IDEAS THAT MOVE YOU</span>
               <h1>Stories worth<br /><span>staying for.</span></h1>
