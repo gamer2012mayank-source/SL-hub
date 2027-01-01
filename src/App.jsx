@@ -274,6 +274,10 @@ export default function App() {
     });
   }, [articles, category, query]);
 
+  const displayArticles = activeView === 'saved'
+  ? visibleArticles.filter(article => saved.includes(article.id))
+  : visibleArticles;
+
   function toggleInList(id, list, setter) {
     setter(current => current.includes(id)
       ? current.filter(value => value !== id)
