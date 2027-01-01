@@ -766,7 +766,14 @@ export default function App() {
                       <ArrowUpRight className="art-arrow" size={20} />
                     </button>
                     <div className="story-content">
-                      <span className="eyebrow">{article.category}</span>
+  <div className="post-author">
+    <span className="post-avatar">{initials(article.author)}</span>
+    <div>
+      <strong>{article.author}</strong>
+      <small>{article.date}</small>
+    </div>
+  </div>
+  <span className="eyebrow">{article.category}</span>
                       <button className="story-title" onClick={() => setActiveArticle(article)}>
                         {article.title}
                       </button>
