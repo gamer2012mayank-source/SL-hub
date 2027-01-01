@@ -207,5 +207,4 @@ export default function profileRoutes(app, User, Article, auth) {
       });
     }
   });
-
 }
