@@ -232,15 +232,6 @@ export default function Profile({ user, dark, request, onUserUpdate, onBack }) {
               />
             </label>
 
-            <label>
-              Profile picture URL
-              <input
-                value={form.avatar}
-                onChange={e => setForm({ ...form, avatar: e.target.value })}
-                placeholder="https://example.com/image.jpg"
-              />
-            </label>
-
             <button type="submit" disabled={saving}>
               <Save size={16} />
               {saving ? 'Saving...' : 'Save Changes'}
