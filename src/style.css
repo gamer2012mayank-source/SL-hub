@@ -1486,3 +1486,27 @@ footer > span:last-child {
     transform: none;
   }
 }
+
+  /* MOBILE TOP BAR ADJUSTMENTS */
+@media (max-width: 600px) {
+  .insta-topbar {
+    padding: 12px 16px;
+  }
+
+  .insta-topbar .nav-links {
+    display: none;
+  }
+
+  .insta-topbar .search {
+    max-width: 145px;
+  }
+
+  .insta-topbar .user-label {
+    display: none;
+  }
+
+  .insta-topbar .write-btn {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}
