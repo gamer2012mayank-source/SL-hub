@@ -246,7 +246,7 @@ a {
   background: transparent;
 }
 
-/* INSTAGRAM-STYLE DESKTOP SIDEBAR */
+/* ANIMATED INSTAGRAM-STYLE SIDEBAR */
 .insta-sidebar {
   position: fixed;
   z-index: 30;
@@ -260,10 +260,54 @@ a {
   display: flex;
   flex-direction: column;
   gap: 7px;
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--bg);
   border-right: 1px solid var(--line);
+  transition: width 0.35s ease, padding 0.35s ease;
+}
+
+/* COLLAPSED SIDEBAR */
+.insta-sidebar.collapsed {
+  width: 80px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+/* SIDEBAR LABELS */
+.side-link span {
+  white-space: nowrap;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+.insta-sidebar.collapsed .side-link {
+  justify-content: center;
+  gap: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.insta-sidebar.collapsed .side-link span {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* LOGO COLLAPSE */
+.insta-sidebar .insta-logo {
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.insta-sidebar.collapsed .insta-logo {
+  font-size: 0;
+}
+
+.insta-sidebar.collapsed .insta-logo::first-letter {
+  font-size: 23px;
 }
 
 .insta-logo {
