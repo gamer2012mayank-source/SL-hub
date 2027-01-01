@@ -555,6 +555,13 @@ export default function App() {
           </article>
         </main>
       ) : (
+              ) : profileOpen ? (
+        <Profile
+          user={user}
+          dark={dark}
+          onBack={() => setProfileOpen(false)}
+        />
+      ) : (
         <main id="top">
           <section className="hero">
             <div className="hero-copy">
