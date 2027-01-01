@@ -739,7 +739,7 @@ export default function App() {
               </div>
             ) : (
               <div className="story-grid">
-                {visibleArticles.map(article => (
+                {displayArticles.map(article => (
                   <article className="story-card" key={article.id}>
                     <button className={`story-art ${article.color}`}
                       onClick={() => setActiveArticle(article)}
