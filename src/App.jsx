@@ -722,7 +722,7 @@ export default function App() {
               <div className="empty">
                 <p>Loading stories from SLHUB...</p>
               </div>
-                      ) : visibleArticles.length === 0 ? (
+                      ) : displayArticles.length === 0 ? (
               <div className="empty">
                 <Layers size={28} />
                 <h3>{query || category !== 'All' ? 'No matching stories' : 'The first story starts here'}</h3>
