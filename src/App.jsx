@@ -137,6 +137,7 @@ export default function App() {
     title: '', excerpt: '', content: '', category: 'Technology', tags: ''
   });
   const [adminOpen, setAdminOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   const [pending, setPending] = useState([]);
 
   useEffect(() => {
