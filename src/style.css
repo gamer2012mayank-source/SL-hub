@@ -311,12 +311,14 @@ a {
 
 /* MAIN FEED LAYOUT */
 #top {
+/* MAIN FEED LAYOUT */
+#top {
   min-height: 70vh;
-  margin-left: 80px;
-  width: calc(100% - 80px);
-  max-width: calc(100% - 80px);
+  margin-left: 235px;
+  width: calc(100% - 235px);
+  max-width: calc(100% - 235px);
   box-sizing: border-box;
-  padding: 26px clamp(15px, 3vw, 40px) 60px;
+  padding: 26px 35px 60px;
   overflow-x: hidden;
 }
 .hero,
