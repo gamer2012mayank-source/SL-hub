@@ -174,26 +174,20 @@ export default function App() {
 
     try {
       googleIdentity.initialize({
-        client_id: clientId,
-        ux_mode: 'popup',
-        callback: response => {
-  console.log('GSI RESPONSE:', response);
+  client_id: clientId,
+  ux_mode: 'popup',
+  callback: (response) => {
+    console.log('GSI RESPONSE:', response);
 
-  if (response?.credential) {
-    console.log('Google credential received.');
-    handleGoogleLogin(response.credential);
-  } else {
-    console.error('GSI returned no credential:', response);
-    setAuthError('Google did not return a credential. Please try again.');
+    if (response?.credential) {
+      console.log('Google credential received.');
+      handleGoogleLogin(response.credential);
+    } else {
+      console.error('GSI returned no credential:', response);
+      setAuthError('Google did not return a credential. Please try again.');
+    }
   }
-        }
-          if (response?.credential) {
-            handleGoogleLogin(response.credential);
-          } else {
-            setAuthError('Google did not return a credential. Please try again.');
-          }
-        }
-      });
+});
 
       container.innerHTML = '';
 
