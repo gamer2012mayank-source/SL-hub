@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, Edit3, Save, X, BookOpen, User } from 'lucide-react';
+import { ArrowLeft, Edit3, Save, X, BookOpen, User, Camera, Trash2 } from 'lucide-react';
 
 export default function Profile({ user, dark, request, onUserUpdate, onBack }) {
+  const fileInputRef = React.useRef(null);
+  const [uploadingAvatar, setUploadingAvatar] = useState(false);
   const [profile, setProfile] = useState(null);
   const [articles, setArticles] = useState([]);
   const [editing, setEditing] = useState(false);
