@@ -334,6 +334,63 @@ const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
         )}
       </section>
 
+{cropImage && (
+  <div className="avatar-crop-overlay">
+    <div className="avatar-crop-modal">
+      <div className="avatar-crop-header">
+        <button
+          type="button"
+          onClick={() => setCropImage(null)}
+          disabled={uploadingAvatar}
+        >
+          Cancel
+        </button>
+
+        <h2>Adjust Profile Photo</h2>
+
+        <button
+          type="button"
+          onClick={saveCroppedAvatar}
+          disabled={uploadingAvatar || !croppedAreaPixels}
+        >
+          {uploadingAvatar ? 'Saving...' : 'Save'}
+        </button>
+      </div>
+
+      <div className="avatar-crop-area">
+        <Cropper
+          image={cropImage}
+          crop={crop}
+          zoom={zoom}
+          aspect={1}
+          cropShape="round"
+          showGrid={false}
+          onCropChange={setCrop}
+          onZoomChange={setZoom}
+          onCropComplete={onCropComplete}
+        />
+      </div>
+
+      <div className="avatar-crop-zoom">
+        <span>−</span>
+        <input
+          type="range"
+          min={1}
+          max={3}
+          step={0.01}
+          value={zoom}
+          onChange={e => setZoom(Number(e.target.value))}
+        />
+        <span>+</span>
+      </div>
+
+      <p className="avatar-crop-hint">
+        Drag to reposition · Pinch or slide to zoom
+      </p>
+    </div>
+  </div>
+)}
+      
       <section className="profile-posts">
         <h2><BookOpen size={21} /> Published Stories</h2>
 
