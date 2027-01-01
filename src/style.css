@@ -254,6 +254,7 @@ a {
   bottom: 0;
   left: 0;
   width: 235px;
+  box-sizing: border-box;
   height: 100vh;
   padding: 22px 13px;
   display: flex;
