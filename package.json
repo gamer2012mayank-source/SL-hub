@@ -26,6 +26,7 @@
     "express-rate-limit": "latest",
     "google-auth-library": "latest",
     "cloudinary": "latest",
-    "multer": "latest"
+    "multer": "latest",
+    "react-easy-crop": "latest"
   }
 }
