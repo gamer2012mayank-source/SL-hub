@@ -710,7 +710,10 @@ export default function App() {
             <div className="section-heading">
               <div>
                 <span className="section-kicker"><span className="live-dot" /> THE SLHUB COLLECTION</span>
-                <h2>Discover stories<span className="brand-dot">.</span></h2>
+                <h2>
+  {activeView === 'saved' ? 'Saved stories' : activeView === 'explore' ? 'Explore' : 'Discover stories'}
+  <span className="brand-dot">.</span>
+</h2>
                 <p>Thoughts, guides and ideas worth your time.</p>
               </div>
               <div className="sort-note">
