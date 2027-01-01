@@ -740,10 +740,12 @@ export default function App() {
       : 'The first story starts here'}
 </h3>
                 <p>
-                  {query || category !== 'All'
-                    ? 'Try a different search or choose another category.'
-                    : 'There are no published stories yet. Sign in and share the first one.'}
-                </p>
+  {activeView === 'saved'
+    ? 'Stories you bookmark will appear here.'
+    : query || category !== 'All'
+      ? 'Try a different search or choose another category.'
+      : 'There are no published stories yet. Sign in and share the first one.'}
+</p>
                 {(query || category !== 'All') && (
                   <button className="text-btn" onClick={() => { setQuery(''); setCategory('All'); }}>
                     Clear filters
