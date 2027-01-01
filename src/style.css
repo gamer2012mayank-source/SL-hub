@@ -252,6 +252,9 @@ a {
   z-index: 10;
   top: 72px;
   bottom: 0;
+  height: calc(100vh - 72px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   left: 0;
   width: 235px;
   padding: 22px 13px;
