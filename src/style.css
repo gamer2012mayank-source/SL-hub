@@ -1350,6 +1350,46 @@ footer > span:last-child {
 
 /* DELETE STORY BUTTON */
 .delete-story-btn {
+/* GOOGLE SIGN-IN BUTTON */
+.google-login-section {
+  width: 100%;
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.google-divider {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: #888;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.google-divider::before,
+.google-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(128, 128, 128, 0.3);
+}
+
+.google-signin-button {
+  min-height: 44px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+}
+
+/* DELETE STORY BUTTON */
+.delete-story-btn {
   color: #dc2626 !important;
   border: 1px solid rgba(220, 38, 38, 0.35) !important;
   background: rgba(220, 38, 38, 0.08) !important;
@@ -1361,6 +1401,11 @@ footer > span:last-child {
   cursor: pointer;
   font-weight: 600;
   transition: 0.2s ease;
+}
+
+.delete-story-btn:hover {
+  background: rgba(220, 38, 38, 0.16) !important;
+  transform: translateY(-1px);
 }
 
   /* INSTAGRAM-INSPIRED SIDEBAR */
