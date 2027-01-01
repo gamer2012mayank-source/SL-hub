@@ -1423,3 +1423,18 @@ footer > span:last-child {
   background: rgba(220, 38, 38, 0.16) !important;
   transform: translateY(-1px);
 }
+
+  /* MAIN CONTENT OFFSET */
+@media (min-width: 901px) {
+  .app {
+    padding-left: 245px;
+  }
+
+  .insta-topbar {
+    margin-left: 0;
+  }
+
+  .insta-sidebar {
+    display: flex;
+  }
+}
