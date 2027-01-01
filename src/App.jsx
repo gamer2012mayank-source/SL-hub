@@ -557,10 +557,12 @@ export default function App() {
       ) : (
               ) : profileOpen ? (
         <Profile
-          user={user}
-          dark={dark}
-          onBack={() => setProfileOpen(false)}
-        />
+  user={user}
+  dark={dark}
+  request={request}
+  onUserUpdate={setUser}
+  onBack={() => setProfileOpen(false)}
+/>
       ) : (
         <main id="top">
           <section className="hero">
