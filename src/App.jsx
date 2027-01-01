@@ -518,6 +518,71 @@ export default function App() {
         </div>
       )}
 
+    <aside className="insta-sidebar">
+  <a className="insta-logo" href="#top"
+    onClick={() => {
+      setActiveArticle(null);
+      setProfileOpen(false);
+      setActiveView('home');
+    }}>
+    SL-HUB<span>.</span>
+  </a>
+
+  <button className={activeView === 'home' ? 'side-link active' : 'side-link'}
+    onClick={() => {
+      setActiveView('home');
+      setActiveArticle(null);
+      setProfileOpen(false);
+    }}>
+    <Home size={21} /> <span>Home</span>
+  </button>
+
+  <button className={activeView === 'explore' ? 'side-link active' : 'side-link'}
+    onClick={() => {
+      setActiveView('explore');
+      setActiveArticle(null);
+      setProfileOpen(false);
+      setCategory('All');
+    }}>
+    <Compass size={21} /> <span>Explore</span>
+  </button>
+
+  <button className="side-link" onClick={startWriting}>
+    <PlusSquare size={21} /> <span>Create</span>
+  </button>
+
+  <button className={activeView === 'saved' ? 'side-link active' : 'side-link'}
+    onClick={() => {
+      setActiveView('saved');
+      setActiveArticle(null);
+      setProfileOpen(false);
+    }}>
+    <BookmarkCheck size={21} /> <span>Saved</span>
+  </button>
+
+  <button className={activeView === 'profile' ? 'side-link active' : 'side-link'}
+    onClick={() => {
+      if (!user) {
+        openAuth('login');
+        return;
+      }
+      setActiveView('profile');
+      setActiveArticle(null);
+      setProfileOpen(true);
+    }}>
+    <UserRound size={21} /> <span>Profile</span>
+  </button>
+
+  {isAdmin && (
+    <button className="side-link" onClick={() => {
+      setAdminOpen(value => !value);
+      setActiveView('home');
+      setProfileOpen(false);
+    }}>
+      <Shield size={21} /> <span>Admin review</span>
+    </button>
+  )}
+</aside>
       {activeArticle ? (
         <main className="article-view">
           <button className="back" onClick={closeArticle}>
