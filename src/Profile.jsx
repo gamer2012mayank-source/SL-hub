@@ -113,6 +113,52 @@ const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
     function onCropComplete(_, croppedPixels) {
   setCroppedAreaPixels(croppedPixels);
     }
+    async function saveCroppedAvatar() {
+  if (!cropImage || !croppedAreaPixels) {
+    setError('Please adjust your image first.');
+    return;
+  }
+
+  try {
+    setUploadingAvatar(true);
+    setError('');
+
+    const croppedBlob = await getCroppedImage(
+      cropImage,
+      croppedAreaPixels
+    );
+
+    const formData = new FormData();
+
+    formData.append(
+      'avatar',
+      croppedBlob,
+      'profile-picture.jpg'
+    );
+
+    const data = await request('/profile/avatar', {
+      method: 'POST',
+      body: formData
+    });
+
+    setProfile(data.user);
+
+    setForm(current => ({
+      ...current,
+      avatar: data.user.avatar || ''
+    }));
+
+    onUserUpdate(data.user);
+    setCropImage(null);
+    setCrop({ x: 0, y: 0 });
+    setZoom(1);
+
+  } catch (err) {
+    setError(err.message || 'Could not save profile picture.');
+  } finally {
+    setUploadingAvatar(false);
+  }
+    }
 
   if (!file.type.startsWith('image/')) {
     setError('Please select an image file.');
