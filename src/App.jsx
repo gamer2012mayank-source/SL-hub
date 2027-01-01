@@ -473,13 +473,25 @@ export default function App() {
           </button>
 
           {user ? (
-            <>
-              <span className="user-label">{user.name || user.email}</span>
-              <button className="icon-btn" onClick={logout} aria-label="Sign out" title="Sign out">
-                <LogOut size={17} />
-              </button>
-            </>
-          ) : (
+  <>
+    <span className="user-label">{user.name || user.email}</span>
+
+    <button
+      className="write-btn"
+      onClick={() => {
+        setActiveArticle(null);
+        setProfileOpen(true);
+        setMenuOpen(false);
+      }}
+    >
+      My Profile
+    </button>
+
+    <button className="icon-btn" onClick={logout} aria-label="Sign out" title="Sign out">
+      <LogOut size={17} />
+    </button>
+  </>
+) : (
             <button className="write-btn" onClick={() => openAuth('login')}>
               <LogIn size={16} /> Sign in
             </button>
