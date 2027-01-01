@@ -141,17 +141,21 @@ export default function App() {
   const [adminOpen, setAdminOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [activeView, setActiveView] = useState('home');
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
-
-useEffect(() => {
+  useEffect(() => {
   const handleScroll = () => {
-    setIsSidebarCollapsed(window.scrollY > 40);
+    const collapsed = window.scrollY > 40;
+
+    setIsSidebarCollapsed(collapsed);
+    document.body.classList.toggle('sidebar-collapsed', collapsed);
   };
 
   handleScroll();
   window.addEventListener('scroll', handleScroll, { passive: true });
 
-  return () => window.removeEventListener('scroll', handleScroll);
+  return () => {
+    window.removeEventListener('scroll', handleScroll);
+    document.body.classList.remove('sidebar-collapsed');
+  };
 }, []);
   const [pending, setPending] = useState([]);
 
