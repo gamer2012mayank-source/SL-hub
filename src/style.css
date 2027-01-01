@@ -484,6 +484,17 @@ a {
   font-weight: 800;
 }
 
+profile-post-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.profile-post {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px
+
 .post-avatar {
   width: 36px;
   height: 36px;
