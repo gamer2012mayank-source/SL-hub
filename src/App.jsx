@@ -141,6 +141,7 @@ export default function App() {
   const [adminOpen, setAdminOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [activeView, setActiveView] = useState('home');
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   useEffect(() => {
   const handleScroll = () => {
     const collapsed = window.scrollY > 40;
