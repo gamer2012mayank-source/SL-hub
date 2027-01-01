@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 
 async function getCroppedImage(imageSrc, pixelCrop) {
+async function getCroppedImage(imageSrc, pixelCrop) {
   const image = new Image();
   image.src = imageSrc;
 
@@ -20,10 +21,18 @@ async function getCroppedImage(imageSrc, pixelCrop) {
   });
 
   const canvas = document.createElement('canvas');
+
   canvas.width = pixelCrop.width;
   canvas.height = pixelCrop.height;
 
   const ctx = canvas.getContext('2d');
+
+  if (!ctx) {
+    throw new Error('Could not process the image.');
+  }
+
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
 
   ctx.drawImage(
     image,
@@ -33,8 +42,8 @@ async function getCroppedImage(imageSrc, pixelCrop) {
     pixelCrop.height,
     0,
     0,
-    pixelCrop.width,
-    pixelCrop.height
+    canvas.width,
+    canvas.height
   );
 
   return new Promise((resolve, reject) => {
@@ -44,7 +53,7 @@ async function getCroppedImage(imageSrc, pixelCrop) {
         else reject(new Error('Image cropping failed.'));
       },
       'image/jpeg',
-      0.9
+      0.95
     );
   });
 }
