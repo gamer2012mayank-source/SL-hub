@@ -72,31 +72,36 @@ const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
     }
   }
 
-  async function uploadAvatar(event) {
-    const file = event.target.files?.[0];
-    if (!file) return;
+  function uploadAvatar(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
 
-    if (!file.type.startsWith('image/')) {
-      setError('Please select an image file.');
-      return;
-    }
+  if (!file.type.startsWith('image/')) {
+    setError('Please select an image file.');
+    return;
+  }
 
-    if (file.size > 20 * 1024 * 1024) {
-      setError('Image must be smaller than 20 MB.');
-      return;
-    }
+  if (file.size > 20 * 1024 * 1024) {
+    setError('Image must be smaller than 20 MB.');
+    return;
+  }
 
-    try {
-      setUploadingAvatar(true);
-      setError('');
+  const reader = new FileReader();
 
-      const formData = new FormData();
-      formData.append('avatar', file);
+  reader.onload = () => {
+    setCropImage(reader.result);
+    setCrop({ x: 0, y: 0 });
+    setZoom(1);
+    setCroppedAreaPixels(null);
+  };
 
-      const data = await request('/profile/avatar', {
-        method: 'POST',
-        body: formData
-      });
+  reader.onerror = () => {
+    setError('Could not read this image.');
+  };
+
+  reader.readAsDataURL(file);
+  event.target.value = '';
+  }
 
       setProfile(data.user);
       setForm(current => ({
