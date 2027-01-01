@@ -24,6 +24,66 @@ export default function profileRoutes(app, User, Article, auth) {
     }
   });
 
+    // UPLOAD PROFILE PICTURE
+  app.post('/api/profile/avatar', auth, upload.single('avatar'), async (req, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({
+          error: 'Please select an image.'
+        });
+      }
+
+      const result = await new Promise((resolve, reject) => {
+        const stream = cloudinary.uploader.upload_stream(
+          {
+            folder: 'sl-hub/avatars',
+            resource_type: 'image',
+            transformation: [
+              {
+                width: 500,
+                height: 500,
+                crop: 'fill',
+                gravity: 'auto',
+                quality: 'auto',
+                fetch_format: 'auto'
+              }
+            ]
+          },
+          (error, result) => {
+            if (error) reject(error);
+            else resolve(result);
+          }
+        );
+
+        stream.end(req.file.buffer);
+      });
+
+      const user = await User.findByIdAndUpdate(
+        req.user.id,
+        { avatar: result.secure_url },
+        { new: true }
+      ).select('-passwordHash -googleId');
+
+      if (!user) {
+        return res.status(404).json({
+          error: 'User not found.'
+        });
+      }
+
+      res.json({
+        message: 'Profile picture updated!',
+        user
+      });
+
+    } catch (error) {
+      console.error('Avatar upload error:', error);
+
+      res.status(500).json({
+        error: 'Could not upload profile picture.'
+      });
+    }
+  });
+  
   // GET MY PROFILE
   app.get('/api/profile/me', auth, async (req, res) => {
     try {
