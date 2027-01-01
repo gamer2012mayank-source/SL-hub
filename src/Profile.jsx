@@ -11,7 +11,6 @@ import {
 } from 'lucide-react';
 
 async function getCroppedImage(imageSrc, pixelCrop) {
-async function getCroppedImage(imageSrc, pixelCrop) {
   const image = new Image();
   image.src = imageSrc;
 
