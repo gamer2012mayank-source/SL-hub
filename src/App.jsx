@@ -451,7 +451,7 @@ export default function App() {
 
   return (
     <div className={dark ? 'app dark' : 'app light'}>
-      <header className="nav">
+      <header className="nav insta-topbar">
         <a className="brand" href="#top" onClick={() => { setActiveArticle(null); setMenuOpen(false); }}>
           <span className="brand-mark">SL</span>
           SL-HUB<span className="brand-dot">.</span>
