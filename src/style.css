@@ -1572,3 +1572,40 @@ footer > span:last-child {
     min-height: 240px !important;
   }
 }
+
+  /* POST AUTHOR HEADER */
+.post-author {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 15px;
+}
+
+.post-avatar {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.post-author div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.post-author strong {
+  color: var(--text);
+  font-size: 14px;
+}
+
+.post-author small {
+  color: var(--muted);
+  font-size: 11px;
+}
