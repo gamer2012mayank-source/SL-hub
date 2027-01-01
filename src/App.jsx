@@ -693,7 +693,8 @@ export default function App() {
           </section>
        )}
           
-          <section className="category-strip" id="categories">
+          {activeView === 'home' && (
+  <section className="category-strip" id="categories">
             <div>
               <span className="section-kicker">EXPLORE BY INTEREST</span>
             </div>
@@ -707,7 +708,8 @@ export default function App() {
               ))}
             </div>
           </section>
-
+     )}
+          
           <section className="stories-section" id="discover">
             <div className="section-heading">
               <div>
