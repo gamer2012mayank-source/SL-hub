@@ -15,6 +15,7 @@ const googleClient = new OAuth2Client(
   process.env.GOOGLE_CLIENT_ID
 );
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 5000;
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
