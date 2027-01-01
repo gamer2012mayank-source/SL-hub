@@ -1,5 +1,6 @@
 import express from 'express';
-
+import multer from 'multer';
+import { v2 as cloudinary } from 'cloudinary';
 export default function profileRoutes(app, User, Article, auth) {
 
   // GET MY PROFILE
