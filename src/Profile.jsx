@@ -419,7 +419,7 @@ export default function Profile({
                 crop={crop}
                 zoom={zoom}
                 aspect={1}
-                objectFit="contain"
+                objectFit="horizontal-cover"
                 cropShape="round"
                 showGrid={false}
                 onCropChange={setCrop}
