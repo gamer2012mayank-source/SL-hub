@@ -1510,3 +1510,23 @@ footer > span:last-child {
     font-size: 12px;
   }
 }
+
+  /* EXPLORE VIEW */
+.app:has(.insta-sidebar) .stories-section {
+  max-width: 1100px;
+}
+
+.app:has(.insta-sidebar) .story-grid {
+  gap: 22px;
+}
+
+@media (min-width: 901px) {
+  .app:has(.insta-sidebar) .story-card {
+    border-radius: 16px;
+    overflow: hidden;
+  }
+}
+
+.app:has(.insta-sidebar) .story-art {
+  min-height: 220px;
+}
