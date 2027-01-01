@@ -78,10 +78,11 @@ export default function profileRoutes(app, User, Article, auth) {
     } catch (error) {
   console.error('Avatar upload error:', error);
 
-  res.status(500).json({
-    error: error.message || 'Could not upload profile picture.'
+        res.status(500).json({
+        error: error.message || 'Could not upload profile picture.'
+      });
+    }
   });
-}
   
   // GET MY PROFILE
   app.get('/api/profile/me', auth, async (req, res) => {
