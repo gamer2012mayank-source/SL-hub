@@ -2,6 +2,27 @@ import express from 'express';
 import multer from 'multer';
 import { v2 as cloudinary } from 'cloudinary';
 export default function profileRoutes(app, User, Article, auth) {
+  // CLOUDINARY CONFIGURATION
+  cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET
+  });
+
+  // PROFILE IMAGE UPLOAD
+  const upload = multer({
+    storage: multer.memoryStorage(),
+    limits: {
+      fileSize: 5 * 1024 * 1024
+    },
+    fileFilter: (req, file, cb) => {
+      if (file.mimetype.startsWith('image/')) {
+        cb(null, true);
+      } else {
+        cb(new Error('Only image files are allowed.'));
+      }
+    }
+  });
 
   // GET MY PROFILE
   app.get('/api/profile/me', auth, async (req, res) => {
