@@ -110,14 +110,86 @@ const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
   const file = event.target.files?.[0];
   if (!file) return;
 
-    function onCropComplete(_, croppedPixels) {
+  if (!file.type.startsWith('image/')) {
+    setError('Please select an image file.');
+    event.target.value = '';
+    return;
+  }
+
+  if (file.size > 20 * 1024 * 1024) {
+    setError('Image must be smaller than 20 MB.');
+    event.target.value = '';
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    setCropImage(reader.result);
+    setCrop({ x: 0, y: 0 });
+    setZoom(1);
+    setCroppedAreaPixels(null);
+  };
+
+  reader.onerror = () => {
+    setError('Could not read this image.');
+  };
+
+  reader.readAsDataURL(file);
+  event.target.value = '';
+}
+
+function onCropComplete(_, croppedPixels) {
   setCroppedAreaPixels(croppedPixels);
-    }
-    async function saveCroppedAvatar() {
+}
+
+async function saveCroppedAvatar() {
   if (!cropImage || !croppedAreaPixels) {
     setError('Please adjust your image first.');
     return;
   }
+
+  try {
+    setUploadingAvatar(true);
+    setError('');
+
+    const croppedBlob = await getCroppedImage(
+      cropImage,
+      croppedAreaPixels
+    );
+
+    const formData = new FormData();
+
+    formData.append(
+      'avatar',
+      croppedBlob,
+      'profile-picture.jpg'
+    );
+
+    const data = await request('/profile/avatar', {
+      method: 'POST',
+      body: formData
+    });
+
+    setProfile(data.user);
+
+    setForm(current => ({
+      ...current,
+      avatar: data.user.avatar || ''
+    }));
+
+    onUserUpdate(data.user);
+
+    setCropImage(null);
+    setCrop({ x: 0, y: 0 });
+    setZoom(1);
+
+  } catch (err) {
+    setError(err.message || 'Could not upload profile picture.');
+  } finally {
+    setUploadingAvatar(false);
+  }
+}
 
   try {
     setUploadingAvatar(true);
