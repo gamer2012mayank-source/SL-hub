@@ -5,6 +5,7 @@ import {
   LogIn, LogOut, Check, Shield, BookOpen, Clock3, Trash2
 } from 'lucide-react';
 import './style.css';
+import Profile from './Profile';
 
 const CATEGORIES = [
   'All', 'Technology', 'Gaming', 'Anime',
