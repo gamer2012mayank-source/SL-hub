@@ -1530,3 +1530,45 @@ footer > span:last-child {
 .app:has(.insta-sidebar) .story-art {
   min-height: 220px;
 }
+
+  /* SOCIAL FEED LAYOUT */
+.stories-section {
+  width: 100%;
+  max-width: 760px !important;
+  margin: 35px auto;
+}
+
+.story-grid {
+  display: flex !important;
+  flex-direction: column;
+  gap: 24px !important;
+}
+
+.story-card {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.story-art {
+  width: 100%;
+  min-height: 300px !important;
+  border-radius: 0 !important;
+}
+
+.story-content {
+  padding: 18px !important;
+}
+
+@media (max-width: 600px) {
+  .stories-section {
+    margin: 20px auto;
+    padding: 0 12px;
+  }
+
+  .story-art {
+    min-height: 240px !important;
+  }
+}
