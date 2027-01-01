@@ -1363,6 +1363,62 @@ footer > span:last-child {
   transition: 0.2s ease;
 }
 
+  /* INSTAGRAM-INSPIRED SIDEBAR */
+.insta-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 245px;
+  height: 100vh;
+  padding: 30px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+  z-index: 100;
+}
+
+.insta-logo {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  text-decoration: none;
+  color: var(--text);
+  margin: 8px 12px 35px;
+}
+
+.insta-logo span {
+  color: var(--accent);
+}
+
+.side-link {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.side-link:hover,
+.side-link.active {
+  background: var(--bg);
+}
+
+.side-link:hover {
+  transform: translateX(3px);
+}
+
 .delete-story-btn:hover {
   background: rgba(220, 38, 38, 0.16) !important;
   transform: translateY(-1px);
