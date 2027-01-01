@@ -1442,3 +1442,28 @@ footer > span:last-child {
     flex-wrap: wrap;
   }
 }
+/* SMOOTH MAIN CONTENT SHIFT */
+#top {
+  transition:
+    margin-left 0.35s ease,
+    width 0.35s ease,
+    max-width 0.35s ease;
+}
+
+body.sidebar-collapsed #top {
+  margin-left: 80px;
+  width: calc(100% - 80px);
+  max-width: calc(100% - 80px);
+}
+
+/* ANIME BANNER SHIFT */
+.admin-anime-banner {
+  transition:
+    margin-left 0.35s ease,
+    width 0.35s ease;
+}
+
+body.sidebar-collapsed .admin-anime-banner {
+  margin-left: 80px;
+  width: calc(100% - 80px);
+}
