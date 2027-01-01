@@ -67,6 +67,47 @@ export default function Profile({ user, dark, request, onUserUpdate, onBack }) {
     }
   }
 
+  async function uploadAvatar(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      setError('Please select an image file.');
+      return;
+    }
+
+    if (file.size > 20 * 1024 * 1024) {
+      setError('Image must be smaller than 20 MB.');
+      return;
+    }
+
+    try {
+      setUploadingAvatar(true);
+      setError('');
+
+      const formData = new FormData();
+      formData.append('avatar', file);
+
+      const data = await request('/profile/avatar', {
+        method: 'POST',
+        body: formData
+      });
+
+      setProfile(data.user);
+      setForm(current => ({
+        ...current,
+        avatar: data.user.avatar || ''
+      }));
+
+      onUserUpdate(data.user);
+    } catch (err) {
+      setError(err.message || 'Could not upload profile picture.');
+    } finally {
+      setUploadingAvatar(false);
+      event.target.value = '';
+    }
+  }
+  
   const pageStyle = {
     minHeight: '80vh',
     padding: '35px 6%',
