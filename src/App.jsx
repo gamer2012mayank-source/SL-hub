@@ -141,6 +141,18 @@ export default function App() {
   const [adminOpen, setAdminOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [activeView, setActiveView] = useState('home');
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+
+useEffect(() => {
+  const handleScroll = () => {
+    setIsSidebarCollapsed(window.scrollY > 40);
+  };
+
+  handleScroll();
+  window.addEventListener('scroll', handleScroll, { passive: true });
+
+  return () => window.removeEventListener('scroll', handleScroll);
+}, []);
   const [pending, setPending] = useState([]);
 
   useEffect(() => {
