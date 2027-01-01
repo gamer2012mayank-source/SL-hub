@@ -312,6 +312,8 @@ a {
 #top {
   min-height: 70vh;
   margin-left: 235px;
+  width: calc(100% - 235px);
+  box-sizing: border-box;
   padding: 26px clamp(20px, 4vw, 65px) 60px;
 }
 
