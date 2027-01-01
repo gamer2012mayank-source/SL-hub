@@ -1,1 +1,210 @@
+{variant="standard" id="62841" title="SLHUB Profile.jsx"}
+import React, { useEffect, useState } from 'react';
+import { ArrowLeft, Edit3, Save, X, BookOpen, User } from 'lucide-react';
 
+export default function Profile({ user, dark, request, onUserUpdate, onBack }) {
+  const [profile, setProfile] = useState(null);
+  const [articles, setArticles] = useState([]);
+  const [editing, setEditing] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+
+  const [form, setForm] = useState({
+    name: '',
+    username: '',
+    bio: '',
+    avatar: ''
+  });
+
+  useEffect(() => {
+    async function loadProfile() {
+      try {
+        setLoading(true);
+        setError('');
+
+        const data = await request('/profile/me');
+
+        setProfile(data.user);
+        setArticles(data.articles || []);
+
+        setForm({
+          name: data.user.name || '',
+          username: data.user.username || '',
+          bio: data.user.bio || '',
+          avatar: data.user.avatar || ''
+        });
+      } catch (err) {
+        setError(err.message || 'Could not load your profile.');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    if (user) loadProfile();
+  }, [user?.id, request]);
+
+  async function saveProfile(event) {
+    event.preventDefault();
+
+    try {
+      setSaving(true);
+      setError('');
+
+      const data = await request('/profile/me', {
+        method: 'PUT',
+        body: JSON.stringify(form)
+      });
+
+      setProfile(data.user);
+      onUserUpdate(data.user);
+      setEditing(false);
+    } catch (err) {
+      setError(err.message || 'Could not update profile.');
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  const pageStyle = {
+    minHeight: '80vh',
+    padding: '35px 6%',
+    color: dark ? '#f5f5f5' : '#171717'
+  };
+
+  if (loading) {
+    return <main style={pageStyle}>Loading your profile...</main>;
+  }
+
+  if (!user) {
+    return (
+      <main style={pageStyle}>
+        <button onClick={onBack}>← Back</button>
+        <p>Please sign in to view your profile.</p>
+      </main>
+    );
+  }
+
+  if (!profile) {
+    return (
+      <main style={pageStyle}>
+        <button onClick={onBack}>← Back</button>
+        <p>{error || 'Profile unavailable.'}</p>
+      </main>
+    );
+  }
+
+  return (
+    <main className="profile-page" style={pageStyle}>
+      <button className="profile-back" onClick={onBack}>
+        <ArrowLeft size={18} /> Back
+      </button>
+
+      <section className="profile-card">
+        <div className="profile-heading">
+          <div className="profile-avatar">
+            {profile.avatar ? (
+              <img src={profile.avatar} alt="Profile" />
+            ) : (
+              <User size={42} />
+            )}
+          </div>
+
+          <div className="profile-details">
+            <h1>{profile.username ? `@${profile.username}` : profile.name}</h1>
+            <h2>{profile.name}</h2>
+            <p>{profile.bio || 'No bio added yet.'}</p>
+
+            <div className="profile-stats">
+              <span><strong>{articles.length}</strong> Posts</span>
+              <span><strong>0</strong> Followers</span>
+              <span><strong>0</strong> Following</span>
+            </div>
+
+            <button
+              className="profile-edit-btn"
+              onClick={() => setEditing(value => !value)}
+            >
+              {editing ? <X size={16} /> : <Edit3 size={16} />}
+              {editing ? 'Cancel' : 'Edit Profile'}
+            </button>
+          </div>
+        </div>
+
+        {error && <p className="profile-error">{error}</p>}
+
+        {editing && (
+          <form className="profile-edit-form" onSubmit={saveProfile}>
+            <label>
+              Name
+              <input
+                value={form.name}
+                maxLength={60}
+                onChange={e => setForm({ ...form, name: e.target.value })}
+                required
+              />
+            </label>
+
+            <label>
+              Username
+              <input
+                value={form.username}
+                maxLength={20}
+                onChange={e => setForm({ ...form, username: e.target.value })}
+                placeholder="your_username"
+                required
+              />
+            </label>
+
+            <label>
+              Bio
+              <textarea
+                value={form.bio}
+                maxLength={160}
+                onChange={e => setForm({ ...form, bio: e.target.value })}
+                placeholder="Tell everyone about yourself..."
+              />
+            </label>
+
+            <label>
+              Profile picture URL
+              <input
+                value={form.avatar}
+                onChange={e => setForm({ ...form, avatar: e.target.value })}
+                placeholder="https://example.com/image.jpg"
+              />
+            </label>
+
+            <button type="submit" disabled={saving}>
+              <Save size={16} />
+              {saving ? 'Saving...' : 'Save Changes'}
+            </button>
+          </form>
+        )}
+      </section>
+
+      <section className="profile-posts">
+        <h2><BookOpen size={21} /> Published Stories</h2>
+
+        {articles.length === 0 ? (
+          <p className="profile-empty">You haven't published any stories yet.</p>
+        ) : (
+          <div className="profile-post-grid">
+            {articles.map(article => (
+              <article className="profile-post" key={article._id}>
+                {article.coverImage && (
+                  <img src={article.coverImage} alt="" />
+                )}
+                <div>
+                  <small>{article.category || 'Story'}</small>
+                  <h3>{article.title}</h3>
+                  <p>{article.excerpt || ''}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+    </main>
+  );
+}
