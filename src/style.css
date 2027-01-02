@@ -2113,3 +2113,10 @@ body.sidebar-collapsed .admin-anime-banner {
     padding: 13px 10px;
   }
 }
+.messages-page {
+  padding-top: 20px;
+}
+
+.messages-layout {
+  margin-top: 0;
+}
