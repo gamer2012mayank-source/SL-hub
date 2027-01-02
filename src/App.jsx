@@ -724,7 +724,6 @@ const demoChats = [
 />
                   ) : activeView === 'messages' ? (
         <main className="messages-page">
-          <div className="inbox-heading">
 
   <label className="chat-search">
     <Search size={17} />
