@@ -790,15 +790,68 @@ const demoChats = [
     ))}
   </div>
 </aside>
-            <section className="chat-panel">
-              <div className="chat-empty">
-                <div className="chat-empty-icon">
-                  <MessageCircle size={34} />
-                </div>
-                <h2>Your messages</h2>
-                <p>Select a conversation to start chatting.</p>
-              </div>
-            </section>
+            <section className={`chat-panel ${mobileChatOpen ? 'mobile-chat-active' : ''}`}>
+  {selectedChat ? (
+    <div className="chat-window">
+
+      <header className="chat-topbar">
+        <button
+          className="chat-back-btn"
+          onClick={() => setMobileChatOpen(false)}
+          aria-label="Back to conversations"
+        >
+          <ChevronLeft size={21} />
+        </button>
+
+        <div className="conversation-avatar">
+          <span>{selectedChat.name.charAt(0)}</span>
+          {selectedChat.online && <i className="online-dot" />}
+        </div>
+
+        <div className="chat-user-info">
+          <strong>{selectedChat.name}</strong>
+          <small>
+            {selectedChat.online ? 'Online' : selectedChat.username}
+          </small>
+        </div>
+      </header>
+
+      <div className="chat-messages">
+        <div className="chat-start-info">
+          <div className="conversation-avatar large">
+            <span>{selectedChat.name.charAt(0)}</span>
+          </div>
+          <h3>{selectedChat.name}</h3>
+          <p>{selectedChat.username}</p>
+          <small>This is the beginning of your conversation.</small>
+        </div>
+      </div>
+
+      <form
+        className="chat-input-area"
+        onSubmit={event => event.preventDefault()}
+      >
+        <input
+          type="text"
+          placeholder="Message..."
+          disabled
+        />
+        <button type="button" disabled aria-label="Send message">
+          <Send size={19} />
+        </button>
+      </form>
+
+    </div>
+  ) : (
+    <div className="chat-empty">
+      <div className="chat-empty-icon">
+        <MessageCircle size={34} />
+      </div>
+      <h2>Your messages</h2>
+      <p>Select a conversation to start chatting.</p>
+    </div>
+  )}
+</section>
           </div>
         </main>
       ) : (
