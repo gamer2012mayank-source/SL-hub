@@ -372,7 +372,7 @@ app.get('/api/articles', async (req, res) => {
     }
 
     const articles = await Article.find(filter)
-      .populate('author', 'name')
+      .populate('author', 'name username avatar')
       .sort({ createdAt: -1 })
       .limit(100);
 
