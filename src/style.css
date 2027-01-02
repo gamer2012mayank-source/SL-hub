@@ -1673,3 +1673,53 @@ body.sidebar-collapsed .admin-anime-banner {
 .nav-profile-avatar svg {
   flex-shrink: 0;
 }
+
+/* SL-HUB INSTAGRAM NAVBAR LAYOUT */
+
+.insta-topbar {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  width: 100%;
+}
+
+.insta-topbar .brand {
+  justify-self: start;
+}
+
+.insta-topbar .nav-actions {
+  grid-column: 2 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.insta-topbar .search {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(340px, 32vw);
+}
+
+.nav-profile-avatar {
+  flex-shrink: 0;
+}
+
+@media (max-width: 760px) {
+  .insta-topbar {
+    display: flex !important;
+    justify-content: space-between;
+  }
+
+  .insta-topbar .nav-actions {
+    margin-left: auto;
+    gap: 9px;
+  }
+
+  .insta-topbar .search {
+    position: static;
+    transform: none;
+    width: 145px;
+  }
+}
