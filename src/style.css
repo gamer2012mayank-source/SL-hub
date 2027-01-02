@@ -2470,3 +2470,29 @@ body.sidebar-collapsed .admin-anime-banner {
     font-size: 12px;
   }
 }
+
+/* COMPACT WELCOME MESSAGE */
+.notice {
+  margin: 10px 0 10px 275px !important;
+  width: calc(100% - 295px) !important;
+  max-width: none !important;
+  padding: 7px 10px !important;
+  gap: 5px !important;
+  position: relative;
+  z-index: 50;
+}
+
+/* COLLAPSED SIDEBAR */
+body.sidebar-collapsed .notice {
+  margin-left: 105px !important;
+  width: calc(100% - 125px) !important;
+}
+
+/* MOBILE */
+@media (max-width: 760px) {
+  .notice,
+  body.sidebar-collapsed .notice {
+    margin: 10px 5% !important;
+    width: 90% !important;
+  }
+}
