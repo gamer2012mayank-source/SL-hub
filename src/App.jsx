@@ -143,6 +143,10 @@ export default function App() {
   const [activeView, setActiveView] = useState(
   () => localStorage.getItem('slhub_active_view') || 'home'
 );
+
+  // MESSAGES SYSTEM
+const [selectedChat, setSelectedChat] = useState(null);
+const [mobileChatOpen, setMobileChatOpen] = useState(false);
   useEffect(() => {
   localStorage.setItem('slhub_active_view', activeView);
 }, [activeView]);
