@@ -80,6 +80,8 @@ export default function Profile({
   const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
 
   const [profile, setProfile] = useState(null);
+  const [isFollowing, setIsFollowing] = useState(false);
+const [followLoading, setFollowLoading] = useState(false);
   const [articles, setArticles] = useState([]);
   const [editing, setEditing] = useState(false);
   const [loading, setLoading] = useState(true);
