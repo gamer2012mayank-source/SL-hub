@@ -719,10 +719,14 @@ const demoChats = [
             ) : profileOpen ? (
         <Profile
   user={user}
+  username={profileUsername}
   dark={dark}
   request={request}
   onUserUpdate={setUser}
-  onBack={() => setProfileOpen(false)}
+  onBack={() => {
+    setProfileOpen(false);
+    setProfileUsername(null);
+  }}
 />
                   ) : activeView === 'messages' ? (
         <main className="messages-page">
