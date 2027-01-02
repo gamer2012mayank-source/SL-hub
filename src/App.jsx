@@ -3,7 +3,7 @@ import {
   Search, Menu, ArrowUpRight, Heart, Bookmark, PenLine,
   ChevronLeft, Sun, Moon, Sparkles, Flame, Layers, X,
   LogIn, LogOut, Check, Shield, BookOpen, Clock3, Trash2,
-  Home, Compass, PlusSquare, UserRound, BookmarkCheck,
+  Home, Compass, PlusSquare, UserRound, BookmarkCheck, User,
   MessageCircle, Bell
 } from 'lucide-react';
 import './style.css';
