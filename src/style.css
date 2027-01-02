@@ -1723,3 +1723,27 @@ body.sidebar-collapsed .admin-anime-banner {
     width: 145px;
   }
 }
+
+/* SL-HUB MESSAGES PAGE ALIGNMENT */
+.messages-page {
+  margin-left: 235px;
+  width: calc(100% - 235px);
+  min-height: 100vh;
+  padding: 35px;
+  box-sizing: border-box;
+}
+
+/* When sidebar is collapsed */
+.insta-sidebar.collapsed ~ .messages-page {
+  margin-left: 80px;
+  width: calc(100% - 80px);
+}
+
+/* Tablet and mobile */
+@media (max-width: 760px) {
+  .messages-page {
+    margin-left: 80px;
+    width: calc(100% - 80px);
+    padding: 20px 14px;
+  }
+}
