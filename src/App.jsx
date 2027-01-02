@@ -593,18 +593,18 @@ export default function App() {
     <BookmarkCheck size={21} /> <span>Saved</span>
   </button>
 
-  <button className={activeView === 'profile' ? 'side-link active' : 'side-link'}
-    onClick={() => {
-      if (!user) {
-        openAuth('login');
-        return;
-      }
-      setActiveView('profile');
-      setActiveArticle(null);
-      setProfileOpen(true);
-    }}>
-    <UserRound size={21} /> <span>Profile</span>
-  </button>
+  <button className={activeView === 'messages' ? 'side-link active' : 'side-link'}
+  onClick={() => {
+    if (!user) {
+      openAuth('login');
+      return;
+    }
+    setActiveView('messages');
+    setActiveArticle(null);
+    setProfileOpen(false);
+  }}>
+  <MessageCircle size={21} /> <span>Messages</span>
+</button>
 
   {isAdmin && (
     <button className="side-link" onClick={() => {
