@@ -743,9 +743,10 @@ const demoChats = [
           selectedChat?.id === chat.id ? 'selected' : ''
         }`}
         onClick={() => {
-          setSelectedChat(chat);
-          setMobileChatOpen(true);
-        }}
+  console.log('CHAT CLICKED:', chat.name);
+  setSelectedChat(chat);
+  setMobileChatOpen(true);
+}}
       >
         <div className="conversation-avatar">
           {chat.avatar
