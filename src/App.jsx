@@ -226,6 +226,10 @@ const demoChats = [
   }
 ];
   const [pending, setPending] = useState([]);
+ const [comments, setComments] = useState([]);
+const [commentText, setCommentText] = useState('');
+const [commentsLoading, setCommentsLoading] = useState(false);
+const [commentBusy, setCommentBusy] = useState(false); 
 
   useEffect(() => {
   if (!authOpen || authMode !== 'login') return;
