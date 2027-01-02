@@ -284,30 +284,39 @@ async function toggleFollow() {
         <div className="profile-heading">
 
           {/* PROFILE PICTURE */}
-          <div className="profile-avatar-wrapper">
-            <button
-              type="button"
-              className="profile-avatar profile-avatar-selector"
-              onClick={() => fileInputRef.current?.click()}
-              disabled={uploadingAvatar}
-              title="Change profile picture"
-            >
-              {profile.avatar ? (
-                <img src={profile.avatar} alt="Profile" />
-              ) : (
-                <User size={42} />
-              )}
+          {isOwnProfile ? (
+  <button
+    type="button"
+    className="profile-avatar profile-avatar-selector"
+    onClick={() => fileInputRef.current?.click()}
+    disabled={uploadingAvatar}
+    title="Change profile picture"
+  >
+    {profile.avatar ? (
+      <img src={profile.avatar} alt="Profile" />
+    ) : (
+      <User size={42} />
+    )}
 
-              <span className="profile-avatar-camera">
-                <Camera size={17} />
-              </span>
+    <span className="profile-avatar-camera">
+      <Camera size={17} />
+    </span>
 
-              {uploadingAvatar && (
-                <span className="profile-avatar-loading">
-                  Uploading...
-                </span>
-              )}
-            </button>
+    {uploadingAvatar && (
+      <span className="profile-avatar-loading">
+        Uploading...
+      </span>
+    )}
+  </button>
+) : (
+  <div className="profile-avatar">
+    {profile.avatar ? (
+      <img src={profile.avatar} alt="Profile" />
+    ) : (
+      <User size={42} />
+    )}
+  </div>
+)}
 
             <input
               ref={fileInputRef}
