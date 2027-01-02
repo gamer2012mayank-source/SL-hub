@@ -372,10 +372,6 @@ async function toggleFollow() {
         : 'Follow'}
   </button>
 )}
-            >
-              {editing ? <X size={16} /> : <Edit3 size={16} />}
-              {editing ? 'Cancel' : 'Edit Profile'}
-            </button>
           </div>
         </div>
 
