@@ -266,7 +266,7 @@ const [commentBusy, setCommentBusy] = useState(false);
     try {
       googleIdentity.initialize({
   client_id: clientId,
-  ux_mode: 'popup',
+  ux_mode: 'redirect',
   callback: (response) => {
     console.log('GSI RESPONSE:', response);
 
