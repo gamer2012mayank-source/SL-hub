@@ -281,105 +281,108 @@ async function toggleFollow() {
       </button>
 
       <section className="profile-card">
-        <div className="profile-heading">
+  <div className="profile-heading">
 
-          {/* PROFILE PICTURE */}
-          {isOwnProfile ? (
-  <button
-    type="button"
-    className="profile-avatar profile-avatar-selector"
-    onClick={() => fileInputRef.current?.click()}
-    disabled={uploadingAvatar}
-    title="Change profile picture"
-  >
-    {profile.avatar ? (
-      <img src={profile.avatar} alt="Profile" />
-    ) : (
-      <User size={42} />
-    )}
+    {/* PROFILE PICTURE */}
+    <div className="profile-avatar-wrapper">
+      {isOwnProfile ? (
+        <button
+          type="button"
+          className="profile-avatar profile-avatar-selector"
+          onClick={() => fileInputRef.current?.click()}
+          disabled={uploadingAvatar}
+          title="Change profile picture"
+        >
+          {profile.avatar ? (
+            <img src={profile.avatar} alt="Profile" />
+          ) : (
+            <User size={42} />
+          )}
 
-    <span className="profile-avatar-camera">
-      <Camera size={17} />
-    </span>
+          <span className="profile-avatar-camera">
+            <Camera size={17} />
+          </span>
 
-    {uploadingAvatar && (
-      <span className="profile-avatar-loading">
-        Uploading...
-      </span>
-    )}
-  </button>
-) : (
-  <div className="profile-avatar">
-    {profile.avatar ? (
-      <img src={profile.avatar} alt="Profile" />
-    ) : (
-      <User size={42} />
-    )}
-  </div>
-)}
-
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/*"
-              hidden
-              onChange={uploadAvatar}
-            />
-          </div>
-
-          <div className="profile-details">
-            <h1>
-              {profile.username
-                ? `@${profile.username}`
-                : profile.name}
-            </h1>
-
-            <h2>{profile.name}</h2>
-
-            <p>{profile.bio || 'No bio added yet.'}</p>
-
-            <div className="profile-stats">
-  <span>
-    <strong>{articles.length}</strong> Posts
-  </span>
-
-  <span>
-    <strong>{profile?.followers?.length || 0}</strong> Followers
-  </span>
-
-  <span>
-    <strong>{profile?.following?.length || 0}</strong> Following
-  </span>
-</div>
-
-{isOwnProfile ? (
-  <button
-    className="profile-edit-btn"
-    onClick={() => setEditing(value => !value)}
-  >
-    {editing ? 'Cancel' : 'Edit Profile'}
-  </button>
-) : (
-  <button
-    className="profile-edit-btn"
-    onClick={toggleFollow}
-    disabled={followLoading}
-  >
-    {followLoading
-      ? 'Please wait...'
-      : isFollowing
-        ? 'Following'
-        : 'Follow'}
-  </button>
-)}
-          </div>
+          {uploadingAvatar && (
+            <span className="profile-avatar-loading">
+              Uploading...
+            </span>
+          )}
+        </button>
+      ) : (
+        <div className="profile-avatar">
+          {profile.avatar ? (
+            <img src={profile.avatar} alt="Profile" />
+          ) : (
+            <User size={42} />
+          )}
         </div>
+      )}
 
-        {error && (
-          <p className="profile-error">{error}</p>
-        )}
+      {isOwnProfile && (
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/*"
+          hidden
+          onChange={uploadAvatar}
+        />
+      )}
+    </div>
 
-        {isOwnProfile && editing && (
+    <div className="profile-details">
+      <h1>
+        {profile.username
+          ? `@${profile.username}`
+          : profile.name}
+      </h1>
+
+      <h2>{profile.name}</h2>
+
+      <p>{profile.bio || 'No bio added yet.'}</p>
+
+      <div className="profile-stats">
+        <span>
+          <strong>{articles.length}</strong> Posts
+        </span>
+
+        <span>
+          <strong>{profile?.followers?.length || 0}</strong> Followers
+        </span>
+
+        <span>
+          <strong>{profile?.following?.length || 0}</strong> Following
+        </span>
+      </div>
+
+      {isOwnProfile ? (
+        <button
+          className="profile-edit-btn"
+          onClick={() => setEditing(value => !value)}
+        >
+          {editing ? 'Cancel' : 'Edit Profile'}
+        </button>
+      ) : (
+        <button
+          className="profile-edit-btn"
+          onClick={toggleFollow}
+          disabled={followLoading}
+        >
+          {followLoading
+            ? 'Please wait...'
+            : isFollowing
+              ? 'Following'
+              : 'Follow'}
+        </button>
+      )}
+    </div>
+  </div>
+
+  {error && (
+    <p className="profile-error">{error}</p>
+  )}
+
+  {isOwnProfile && editing && (
           <form
             className="profile-edit-form"
             onSubmit={saveProfile}
