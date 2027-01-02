@@ -2122,16 +2122,34 @@ body.sidebar-collapsed .admin-anime-banner {
 }
 
 .messages-page {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  position: relative !important;
-  z-index: 10 !important;
-  min-height: 80vh !important;
+  margin-left: 80px;
+  width: calc(100% - 80px);
+  padding: 12px !important;
+  box-sizing: border-box;
 }
 
 .messages-layout {
-  display: grid !important;
-  grid-template-columns: 280px minmax(0, 1fr) !important;
-  min-height: 600px !important;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  align-items: start;
+  margin: 0 !important;
+  min-height: 600px;
+}
+
+.messages-inbox {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  padding: 12px !important;
+}
+
+.chat-search {
+  width: 100%;
+  margin: 0 0 12px !important;
+}
+
+.conversation-list {
+  width: 100%;
+  margin: 0 !important;
 }
