@@ -541,6 +541,78 @@ const [commentBusy, setCommentBusy] = useState(false);
     }
   }
 
+  async function loadComments(articleId) {
+  if (!articleId) return;
+
+  setCommentsLoading(true);
+
+  try {
+    const data = await request(`/articles/${articleId}/comments`);
+    setComments(data.comments || []);
+  } catch (error) {
+    setNotice(error.message || 'Could not load comments.');
+    setComments([]);
+  } finally {
+    setCommentsLoading(false);
+  }
+}
+
+useEffect(() => {
+  if (activeArticle?.id) {
+    setComments([]);
+    setCommentText('');
+    loadComments(activeArticle.id);
+  } else {
+    setComments([]);
+    setCommentText('');
+  }
+}, [activeArticle?.id]);
+
+async function submitComment(event) {
+  event.preventDefault();
+
+  if (!user) {
+    openAuth('login');
+    return;
+  }
+
+  const text = commentText.trim();
+  if (!text || !activeArticle) return;
+
+  setCommentBusy(true);
+
+  try {
+    const data = await request(
+      `/articles/${activeArticle.id}/comments`,
+      {
+        method: 'POST',
+        body: JSON.stringify({ text })
+      }
+    );
+
+    setComments(current => [...current, data.comment]);
+    setCommentText('');
+  } catch (error) {
+    setNotice(error.message || 'Could not post comment.');
+  } finally {
+    setCommentBusy(false);
+  }
+}
+
+async function deleteComment(commentId) {
+  try {
+    await request(
+      `/articles/${activeArticle.id}/comments/${commentId}`,
+      { method: 'DELETE' }
+    );
+
+    setComments(current =>
+      current.filter(comment => comment._id !== commentId)
+    );
+  } catch (error) {
+    setNotice(error.message || 'Could not delete comment.');
+  }
+}
   function closeArticle() {
     setActiveArticle(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
