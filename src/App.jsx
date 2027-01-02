@@ -724,6 +724,8 @@ const demoChats = [
 />
                   ) : activeView === 'messages' ? (
         <main className="messages-page">
+          <div className="messages-layout">
+  <aside className={`messages-inbox ${mobileChatOpen ? 'mobile-hidden' : ''}`}>
 
   <label className="chat-search">
     <Search size={17} />
