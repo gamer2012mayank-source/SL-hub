@@ -64,11 +64,13 @@ console.log('Original dimensions:', naturalWidth, naturalHeight);
 
 export default function Profile({
   user,
+  username,
   dark,
   request,
   onUserUpdate,
   onBack
 }) {
+  const isOwnProfile = !username || username === user?.username;
   const fileInputRef = React.useRef(null);
 
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
