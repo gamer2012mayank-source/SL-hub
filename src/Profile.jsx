@@ -379,7 +379,7 @@ async function toggleFollow() {
           <p className="profile-error">{error}</p>
         )}
 
-        {editing && (
+        {isOwnProfile && editing && (
           <form
             className="profile-edit-form"
             onSubmit={saveProfile}
