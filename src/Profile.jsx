@@ -95,7 +95,52 @@ const [followLoading, setFollowLoading] = useState(false);
     avatar: ''
   });
 
-  request('/profile/me')
+  // LOAD USER PROFILE
+useEffect(() => {
+  async function loadProfile() {
+    try {
+      setLoading(true);
+      setError('');
+
+      const endpoint = isOwnProfile
+        ? '/profile/me'
+        : `/profile/${encodeURIComponent(username)}`;
+
+      const data = await request(endpoint);
+
+      setProfile(data.user);
+      setArticles(data.articles || []);
+
+      const currentUserId = String(user?._id || user?.id || '');
+
+      const followers = data.user.followers || [];
+
+      setIsFollowing(
+        followers.some(follower =>
+          String(follower?._id || follower) === currentUserId
+        )
+      );
+
+      setForm({
+        name: data.user.name || '',
+        username: data.user.username || '',
+        bio: data.user.bio || '',
+        avatar: data.user.avatar || ''
+      });
+
+    } catch (err) {
+      setError(err.message || 'Could not load profile.');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  if (user) {
+    loadProfile();
+  } else {
+    setLoading(false);
+  }
+}, [user?._id, user?.id, username, request, isOwnProfile]);
 
   async function saveProfile(event) {
     event.preventDefault();
