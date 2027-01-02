@@ -724,16 +724,15 @@ const demoChats = [
 />
                   ) : activeView === 'messages' ? (
         <main className="messages-page">
-          <div className="messages-header">
-            <div>
-              <span className="section-kicker">SL-HUB COMMUNITY</span>
-              <h1>Messages</h1>
-              <p>Your conversations in one place.</p>
-            </div>
-            <button className="icon-btn" aria-label="New message">
-              <MessageCircle size={20} />
-            </button>
-          </div>
+          <div className="inbox-heading">
+  <div>
+    <h2>Messages</h2>
+    <span>Your conversations</span>
+  </div>
+  <button className="icon-btn" aria-label="New message">
+    <MessageCircle size={19} />
+  </button>
+</div>
 
           <div className="messages-layout">
             <aside className={`messages-inbox ${mobileChatOpen ? 'mobile-hidden' : ''}`}>
