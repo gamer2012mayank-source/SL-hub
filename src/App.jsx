@@ -1198,74 +1198,166 @@ async function deleteComment(commentId) {
           </section>
      )}
           
-          <section className="stories-section" id="discover">
-            <div className="section-heading">
+          <section className={`stories-section ${activeView === 'saved' ? 'saved-page' : ''}`} id="discover">
+  <div className="section-heading">
+    <div>
+      <span className="section-kicker">
+        <span className="live-dot" /> THE SLHUB COLLECTION
+      </span>
+      <h2>
+        {activeView === 'saved'
+          ? 'Saved stories'
+          : activeView === 'explore'
+            ? 'Explore'
+            : 'Discover stories'}
+        <span className="brand-dot">.</span>
+      </h2>
+      <p>
+        {activeView === 'saved'
+          ? `${displayArticles.length} stories saved for later.`
+          : 'Thoughts, guides and ideas worth your time.'}
+      </p>
+    </div>
+    <div className="sort-note">
+      <Clock3 size={15} /> Latest stories
+    </div>
+  </div>
+
+  {loading ? (
+    <div className="empty">
+      <p>Loading stories from SLHUB...</p>
+    </div>
+  ) : displayArticles.length === 0 ? (
+    <div className="empty saved-empty">
+      <Bookmark size={30} />
+      <h3>
+        {activeView === 'saved'
+          ? 'No saved stories yet'
+          : query || category !== 'All'
+            ? 'No matching stories'
+            : 'The first story starts here'}
+      </h3>
+      <p>
+        {activeView === 'saved'
+          ? 'Stories you bookmark will appear here.'
+          : query || category !== 'All'
+            ? 'Try a different search or choose another category.'
+            : 'There are no published stories yet. Sign in and share the first one.'}
+      </p>
+      {activeView === 'saved' ? (
+        <button className="text-btn" onClick={() => setActiveView('explore')}>
+          Explore stories <ArrowUpRight size={16} />
+        </button>
+      ) : (query || category !== 'All') && (
+        <button className="text-btn" onClick={() => {
+          setQuery('');
+          setCategory('All');
+        }}>
+          Clear filters
+        </button>
+      )}
+    </div>
+  ) : (
+    <div className={`story-grid ${activeView === 'saved' ? 'saved-story-grid' : ''}`}>
+      {displayArticles.map(article => (
+        <article className="story-card" key={article.id}>
+          <button
+            className={`story-art ${article.color}`}
+            onClick={() => setActiveArticle(article)}
+            aria-label={`Read ${article.title}`}
+          >
+            {article.coverImage
+              ? <img src={article.coverImage} alt="" />
+              : <span className="art-symbol">{categoryEmoji(article.category)}</span>}
+            <span className="art-tag">{article.category}</span>
+            <ArrowUpRight className="art-arrow" size={20} />
+          </button>
+
+          <div className="story-content">
+            <div className="post-author">
+              <button
+                type="button"
+                className="post-avatar"
+                onClick={() => {
+                  if (!article.authorUsername) return;
+                  setActiveArticle(null);
+                  setProfileUsername(article.authorUsername);
+                  setProfileOpen(true);
+                  setMenuOpen(false);
+                }}
+                aria-label={`Open ${article.author}'s profile`}
+              >
+                {article.authorAvatar ? (
+                  <img src={article.authorAvatar} alt="" />
+                ) : (
+                  initials(article.author)
+                )}
+              </button>
+
               <div>
-                <span className="section-kicker"><span className="live-dot" /> THE SLHUB COLLECTION</span>
-                <h2>
-  {activeView === 'saved' ? 'Saved stories' : activeView === 'explore' ? 'Explore' : 'Discover stories'}
-  <span className="brand-dot">.</span>
-</h2>
-                <p>Thoughts, guides and ideas worth your time.</p>
-              </div>
-              <div className="sort-note">
-                <Clock3 size={15} /> Latest stories
+                <button
+                  type="button"
+                  className="post-author-name"
+                  onClick={() => {
+                    if (!article.authorUsername) return;
+                    setActiveArticle(null);
+                    setProfileUsername(article.authorUsername);
+                    setProfileOpen(true);
+                    setMenuOpen(false);
+                  }}
+                >
+                  <strong>{article.author}</strong>
+                </button>
+                <small>{article.date}</small>
               </div>
             </div>
 
-            {loading ? (
-              <div className="empty">
-                <p>Loading stories from SLHUB...</p>
+            <span className="eyebrow">{article.category}</span>
+
+            <button
+              className="story-title"
+              onClick={() => setActiveArticle(article)}
+            >
+              {article.title}
+            </button>
+
+            <p>
+              {article.excerpt || 'Open this story to read more from the SLHUB community.'}
+            </p>
+
+            <div className="story-meta">
+              <span className="mini-avatar">{initials(article.author)}</span>
+              <b>{article.author}</b>
+              <span>· {article.date}</span>
+
+              <div className="meta-actions">
+                <button
+                  aria-label="Like story"
+                  onClick={() => toggleInList(article.id, liked, setLiked)}
+                >
+                  <Heart
+                    size={16}
+                    fill={liked.includes(article.id) ? 'currentColor' : 'none'}
+                  />
+                </button>
+
+                <button
+                  aria-label="Save story"
+                  onClick={() => toggleInList(article.id, saved, setSaved)}
+                >
+                  <Bookmark
+                    size={16}
+                    fill={saved.includes(article.id) ? 'currentColor' : 'none'}
+                  />
+                </button>
               </div>
-                      ) : displayArticles.length === 0 ? (
-              <div className="empty">
-                <Layers size={28} />
-                <h3>
-  {activeView === 'saved'
-    ? 'No saved stories yet'
-    : query || category !== 'All'
-      ? 'No matching stories'
-      : 'The first story starts here'}
-</h3>
-                <p>
-  {activeView === 'saved'
-    ? 'Stories you bookmark will appear here.'
-    : query || category !== 'All'
-      ? 'Try a different search or choose another category.'
-      : 'There are no published stories yet. Sign in and share the first one.'}
-</p>
-                {(query || category !== 'All') && (
-                  <button className="text-btn" onClick={() => { setQuery(''); setCategory('All'); }}>
-                    Clear filters
-                  </button>
-                )}
-              </div>
-            ) : (
-              <div className="story-grid">
-                {displayArticles.map(article => (
-                  <article className="story-card" key={article.id}>
-                    <button className={`story-art ${article.color}`}
-                      onClick={() => setActiveArticle(article)}
-                      aria-label={`Read ${article.title}`}>
-                      {article.coverImage
-                        ? <img src={article.coverImage} alt="" />
-                        : <span className="art-symbol">{categoryEmoji(article.category)}</span>}
-                      <span className="art-tag">{article.category}</span>
-                      <ArrowUpRight className="art-arrow" size={20} />
-                    </button>
-                    <div className="story-content">
-  <div className="post-author">
-  <button
-    type="button"
-    className="post-avatar"
-    onClick={() => {
-      if (!article.authorUsername) return;
-      setActiveArticle(null);
-      setProfileUsername(article.authorUsername);
-      setProfileOpen(true);
-      setMenuOpen(false);
-    }}
-<section className="stories-section" id="discover">
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  )}
+</section>
 
           <section className="writer-banner" id="writers">
             <div className="writer-icon"><PenLine size={24} /></div>
