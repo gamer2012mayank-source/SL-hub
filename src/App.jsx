@@ -679,6 +679,44 @@ export default function App() {
   onUserUpdate={setUser}
   onBack={() => setProfileOpen(false)}
 />
+                  ) : activeView === 'messages' ? (
+        <main className="messages-page">
+          <div className="messages-header">
+            <div>
+              <span className="section-kicker">SL-HUB COMMUNITY</span>
+              <h1>Messages</h1>
+              <p>Your conversations in one place.</p>
+            </div>
+            <button className="icon-btn" aria-label="New message">
+              <MessageCircle size={20} />
+            </button>
+          </div>
+
+          <div className="messages-layout">
+            <aside className="messages-inbox">
+              <div className="inbox-heading">
+                <h2>Chats</h2>
+                <span>0 conversations</span>
+              </div>
+
+              <div className="messages-empty">
+                <MessageCircle size={30} />
+                <h3>No conversations yet</h3>
+                <p>Your messages will appear here.</p>
+              </div>
+            </aside>
+
+            <section className="chat-panel">
+              <div className="chat-empty">
+                <div className="chat-empty-icon">
+                  <MessageCircle size={34} />
+                </div>
+                <h2>Your messages</h2>
+                <p>Select a conversation to start chatting.</p>
+              </div>
+            </section>
+          </div>
+        </main>
       ) : (
         <main id="top">
           {activeView === 'home' && (
