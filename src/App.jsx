@@ -473,64 +473,76 @@ export default function App() {
   return (
     <div className={dark ? 'app dark' : 'app light'}>
       <header className="nav insta-topbar">
-        <a className="brand" href="#top" onClick={() => { setActiveArticle(null); setMenuOpen(false); }}>
-          <span className="brand-mark">SL</span>
-          SL-HUB<span className="brand-dot">.</span>
-        </a>
+  <a
+    className="brand"
+    href="#top"
+    onClick={() => {
+      setActiveArticle(null);
+      setMenuOpen(false);
+    }}
+  >
+    <span className="brand-mark">SL</span>
+    SL-HUB<span className="brand-dot">.</span>
+  </a>
 
-        <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>
-          <a href="#discover" onClick={() => setMenuOpen(false)}>Discover</a>
-          <a href="#categories" onClick={() => setMenuOpen(false)}>Categories</a>
-          <a href="#writers" onClick={() => setMenuOpen(false)}>Write with us</a>
-        </nav>
-
-        <div className="nav-actions">
-          <label className="search">
-            <Search size={16} />
-            <input
-              aria-label="Search stories"
-              value={query}
-              onChange={event => setQuery(event.target.value)}
-              placeholder="Search stories..."
-            />
-          </label>
-
-          <button className="icon-btn" onClick={() => setDark(value => !value)}
-            aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}>
-            {dark ? <Sun size={17} /> : <Moon size={17} />}
-          </button>
-
-          {user ? (
-  <>
-    <span className="user-label">{user.name || user.email}</span>
+  <div className="nav-actions">
+    <label className="search">
+      <Search size={16} />
+      <input
+        aria-label="Search stories"
+        value={query}
+        onChange={event => setQuery(event.target.value)}
+        placeholder="Search stories..."
+      />
+    </label>
 
     <button
-      className="write-btn"
-      onClick={() => {
-        setActiveArticle(null);
-        setProfileOpen(true);
-        setMenuOpen(false);
-      }}
+      className="icon-btn"
+      onClick={() => setDark(value => !value)}
+      aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
     >
-      My Profile
+      {dark ? <Sun size={17} /> : <Moon size={17} />}
     </button>
 
-    <button className="icon-btn" onClick={logout} aria-label="Sign out" title="Sign out">
-      <LogOut size={17} />
-    </button>
-  </>
-) : (
-            <button className="write-btn" onClick={() => openAuth('login')}>
-              <LogIn size={16} /> Sign in
-            </button>
+    {user ? (
+      <>
+        <button
+          type="button"
+          className="nav-profile-avatar"
+          onClick={() => {
+            setActiveArticle(null);
+            setProfileOpen(true);
+            setMenuOpen(false);
+          }}
+          title="My Profile"
+          aria-label="My Profile"
+        >
+          {user.avatar ? (
+            <img src={user.avatar} alt="My Profile" />
+          ) : (
+            <User size={22} />
           )}
+        </button>
 
-          <button className="icon-btn mobile-menu" onClick={() => setMenuOpen(value => !value)}
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
-            {menuOpen ? <X size={19} /> : <Menu size={19} />}
-          </button>
-        </div>
-      </header>
+        <button
+          className="icon-btn"
+          onClick={logout}
+          aria-label="Sign out"
+          title="Sign out"
+        >
+          <LogOut size={17} />
+        </button>
+      </>
+    ) : (
+      <button
+        className="write-btn"
+        onClick={() => openAuth('login')}
+      >
+        <LogIn size={16} /> Sign in
+      </button>
+    )}
+  </div>
+</header>
 
       {notice && (
         <div className="notice" role="status">
