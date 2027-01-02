@@ -724,6 +724,9 @@ const demoChats = [
 />
                   ) : activeView === 'messages' ? (
         <main className="messages-page">
+          <h1 style={{color: 'red', fontSize: '24px'}}>
+  MESSAGES PAGE IS WORKING
+</h1>
           <div className="messages-layout">
   <aside className={`messages-inbox ${mobileChatOpen ? 'mobile-hidden' : ''}`}>
 
