@@ -854,6 +854,88 @@ const [commentBusy, setCommentBusy] = useState(false);
     </button>
   )}
 </div>
+
+            <section className="comments-section">
+              <div className="comments-heading">
+                <div>
+                  <span className="eyebrow">JOIN THE DISCUSSION</span>
+                  <h2>Comments ({comments.length})</h2>
+                </div>
+                <MessageCircle size={23} />
+              </div>
+
+              <form className="comment-form" onSubmit={submitComment}>
+                <textarea
+                  value={commentText}
+                  onChange={event => setCommentText(event.target.value)}
+                  placeholder={user ? 'Share your thoughts...' : 'Sign in to join the discussion...'}
+                  maxLength={1000}
+                  rows={3}
+                />
+
+                <div className="comment-form-footer">
+                  <small>{commentText.length}/1000</small>
+                  <button
+                    type="submit"
+                    className="primary-btn"
+                    disabled={commentBusy || !commentText.trim()}
+                  >
+                    {commentBusy ? 'Posting...' : 'Post comment'}
+                    <Send size={16} />
+                  </button>
+                </div>
+              </form>
+
+              <div className="comments-list">
+                {commentsLoading ? (
+                  <p className="comments-empty">Loading comments...</p>
+                ) : comments.length === 0 ? (
+                  <p className="comments-empty">
+                    No comments yet. Start the discussion!
+                  </p>
+                ) : (
+                  comments.map(comment => {
+                    const commentUser = comment.user || {};
+                    const isOwner =
+                      String(commentUser._id) === String(user?._id || user?.id);
+
+                    return (
+                      <div className="comment-card" key={comment._id}>
+                        <div className="comment-avatar">
+                          {commentUser.avatar ? (
+                            <img src={commentUser.avatar} alt="" />
+                          ) : (
+                            initials(commentUser.name || 'SL')
+                          )}
+                        </div>
+
+                        <div className="comment-body">
+                          <div className="comment-top">
+                            <strong>
+                              {commentUser.name || 'SLHUB User'}
+                            </strong>
+
+                            {(isOwner || isAdmin) && (
+                              <button
+                                type="button"
+                                className="comment-delete"
+                                onClick={() => deleteComment(comment._id)}
+                              >
+                                <Trash2 size={14} />
+                                Delete
+                              </button>
+                            )}
+                          </div>
+
+                          <p>{comment.text}</p>
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            </section>
+
           </article>
         </main>
             ) : profileOpen ? (
