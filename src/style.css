@@ -2315,3 +2315,20 @@ body.sidebar-collapsed .admin-anime-banner {
     width: 100% !important;
   }
 }
+
+@media (max-width: 760px) {
+  .messages-page {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding: 8px 10px 8px 0 !important;
+  }
+
+  .messages-layout {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+
+  .messages-inbox {
+    padding-left: 6px !important;
+  }
+}
