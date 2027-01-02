@@ -330,22 +330,39 @@ async function toggleFollow() {
             <p>{profile.bio || 'No bio added yet.'}</p>
 
             <div className="profile-stats">
-              <span>
-                <strong>{articles.length}</strong> Posts
-              </span>
+  <span>
+    <strong>{articles.length}</strong> Posts
+  </span>
 
-              <span>
-                <strong>0</strong> Followers
-              </span>
+  <span>
+    <strong>{profile?.followers?.length || 0}</strong> Followers
+  </span>
 
-              <span>
-                <strong>0</strong> Following
-              </span>
-            </div>
+  <span>
+    <strong>{profile?.following?.length || 0}</strong> Following
+  </span>
+</div>
 
-            <button
-              className="profile-edit-btn"
-              onClick={() => setEditing(value => !value)}
+{isOwnProfile ? (
+  <button
+    className="profile-edit-btn"
+    onClick={() => setEditing(value => !value)}
+  >
+    {editing ? 'Cancel' : 'Edit Profile'}
+  </button>
+) : (
+  <button
+    className="profile-edit-btn"
+    onClick={toggleFollow}
+    disabled={followLoading}
+  >
+    {followLoading
+      ? 'Please wait...'
+      : isFollowing
+        ? 'Following'
+        : 'Follow'}
+  </button>
+)}
             >
               {editing ? <X size={16} /> : <Edit3 size={16} />}
               {editing ? 'Cancel' : 'Edit Profile'}
