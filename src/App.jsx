@@ -725,26 +725,6 @@ const demoChats = [
                   ) : activeView === 'messages' ? (
         <main className="messages-page">
           <div className="inbox-heading">
-  <div>
-    <h2>Messages</h2>
-    <span>Your conversations</span>
-  </div>
-  <button className="icon-btn" aria-label="New message">
-    <MessageCircle size={19} />
-  </button>
-</div>
-
-          <div className="messages-layout">
-            <aside className={`messages-inbox ${mobileChatOpen ? 'mobile-hidden' : ''}`}>
-  <div className="inbox-heading">
-    <div>
-      <h2>Messages</h2>
-      <span>Your conversations</span>
-    </div>
-    <button className="icon-btn" aria-label="New message">
-      <MessageCircle size={19} />
-    </button>
-  </div>
 
   <label className="chat-search">
     <Search size={17} />
