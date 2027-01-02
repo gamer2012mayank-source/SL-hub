@@ -86,6 +86,8 @@ function articleFromAPI(item) {
       authorObject?.name ||
       item.authorName ||
       'SLHUB Writer',
+    authorUsername: authorObject?.username || item.authorUsername || '',
+authorAvatar: authorObject?.avatar || item.authorAvatar || '',
 
     date: item.createdAt
       ? new Date(item.createdAt).toLocaleDateString(undefined, {
