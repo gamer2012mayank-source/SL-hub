@@ -2154,27 +2154,3 @@ body.sidebar-collapsed .admin-anime-banner {
   margin: 0 !important;
 }
 
-@media (min-width: 761px) and (max-width: 1024px) {
-  .messages-layout {
-    display: grid !important;
-    grid-template-columns: 270px minmax(0, 1fr) !important;
-    min-height: 600px;
-  }
-
-  .chat-panel {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    min-height: 600px;
-    text-align: center;
-  }
-
-  .chat-empty {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-  }
-}
