@@ -980,12 +980,42 @@ const demoChats = [
                     </button>
                     <div className="story-content">
   <div className="post-author">
-    <span className="post-avatar">{initials(article.author)}</span>
-    <div>
+  <button
+    type="button"
+    className="post-avatar"
+    onClick={() => {
+      if (!article.authorUsername) return;
+      setActiveArticle(null);
+      setProfileUsername(article.authorUsername);
+      setProfileOpen(true);
+      setMenuOpen(false);
+    }}
+    aria-label={`Open ${article.author}'s profile`}
+  >
+    {article.authorAvatar ? (
+      <img src={article.authorAvatar} alt="" />
+    ) : (
+      initials(article.author)
+    )}
+  </button>
+
+  <div>
+    <button
+      type="button"
+      className="post-author-name"
+      onClick={() => {
+        if (!article.authorUsername) return;
+        setActiveArticle(null);
+        setProfileUsername(article.authorUsername);
+        setProfileOpen(true);
+        setMenuOpen(false);
+      }}
+    >
       <strong>{article.author}</strong>
-      <small>{article.date}</small>
-    </div>
+    </button>
+    <small>{article.date}</small>
   </div>
+</div>
   <span className="eyebrow">{article.category}</span>
                       <button className="story-title" onClick={() => setActiveArticle(article)}>
                         {article.title}
