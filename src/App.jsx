@@ -736,19 +736,60 @@ const demoChats = [
           </div>
 
           <div className="messages-layout">
-            <aside className="messages-inbox">
-              <div className="inbox-heading">
-                <h2>Chats</h2>
-                <span>0 conversations</span>
-              </div>
+            <aside className={`messages-inbox ${mobileChatOpen ? 'mobile-hidden' : ''}`}>
+  <div className="inbox-heading">
+    <div>
+      <h2>Messages</h2>
+      <span>Your conversations</span>
+    </div>
+    <button className="icon-btn" aria-label="New message">
+      <MessageCircle size={19} />
+    </button>
+  </div>
 
-              <div className="messages-empty">
-                <MessageCircle size={30} />
-                <h3>No conversations yet</h3>
-                <p>Your messages will appear here.</p>
-              </div>
-            </aside>
+  <label className="chat-search">
+    <Search size={17} />
+    <input
+      type="text"
+      placeholder="Search conversations..."
+    />
+  </label>
 
+  <div className="conversation-list">
+    {demoChats.map(chat => (
+      <button
+        key={chat.id}
+        className={`conversation-item ${
+          selectedChat?.id === chat.id ? 'selected' : ''
+        }`}
+        onClick={() => {
+          setSelectedChat(chat);
+          setMobileChatOpen(true);
+        }}
+      >
+        <div className="conversation-avatar">
+          {chat.avatar
+            ? <img src={chat.avatar} alt="" />
+            : <span>{chat.name.charAt(0)}</span>}
+          {chat.online && <i className="online-dot" />}
+        </div>
+
+        <div className="conversation-details">
+          <div className="conversation-top">
+            <strong>{chat.name}</strong>
+            <small>{chat.time}</small>
+          </div>
+          <div className="conversation-bottom">
+            <span>{chat.lastMessage}</span>
+            {chat.unread > 0 && (
+              <b className="unread-badge">{chat.unread}</b>
+            )}
+          </div>
+        </div>
+      </button>
+    ))}
+  </div>
+</aside>
             <section className="chat-panel">
               <div className="chat-empty">
                 <div className="chat-empty-icon">
