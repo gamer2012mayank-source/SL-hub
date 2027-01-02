@@ -21,48 +21,58 @@
 
     body {
       margin: 0;
-      padding-top: 115px;
       background: #080b14;
     }
 
-    /* FIXED ANIME ADMIN BANNER */
+    /* HOME SCREEN BANNER — ORIGINAL SIDEBAR BEHAVIOUR */
     .admin-anime-banner {
-      position: fixed;
-      top: 0;
-      left: 0;
-      z-index: 99999;
-      width: 100%;
+      position: relative;
+      z-index: 10;
+      width: calc(100% - 235px);
       height: 115px;
-      margin: 0;
+      margin-left: 235px;
       background-image: url('/anime-banner.png');
       background-size: 100% 100%;
       background-position: center;
       background-repeat: no-repeat;
       border-bottom: 2px solid #792cff;
       box-shadow: 0 4px 20px rgba(112, 40, 255, 0.35);
+      transition: margin-left 0.35s ease, width 0.35s ease;
+    }
+
+    /* LOGIN SCREEN — FIXED FULL-WIDTH BANNER */
+    body:has(.slhub-login-screen) {
+      padding-top: 115px;
+    }
+
+    body:has(.slhub-login-screen) .admin-anime-banner {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      z-index: 99999 !important;
+      width: 100% !important;
+      height: 115px !important;
+      margin: 0 !important;
     }
 
     #root {
-      min-height: calc(100vh - 115px);
+      min-height: 100vh;
     }
 
-    @media (max-width: 600px) {
-      body {
+    /* MOBILE */
+    @media (max-width: 760px) {
+      .admin-anime-banner {
+        width: 100%;
+        margin-left: 0;
+        height: 85px;
+      }
+
+      body:has(.slhub-login-screen) {
         padding-top: 85px;
       }
 
-      .admin-anime-banner {
-        height: 85px;
-        background-position: center;
-      }
-
-      #root {
-        min-height: calc(100vh - 85px);
-      }
-
-      .notice {
-  margin: 10px 5%;
-  width: auto;
+      body:has(.slhub-login-screen) .admin-anime-banner {
+        height: 85px !important;
       }
     }
   </style>
