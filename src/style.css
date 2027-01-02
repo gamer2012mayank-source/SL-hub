@@ -2397,3 +2397,32 @@ body.sidebar-collapsed .admin-anime-banner {
     display: none;
   }
 }
+
+/* FIX: NOTICES HIDDEN UNDER SIDEBAR */
+.notice {
+  position: fixed;
+  top: 84px;
+  left: 250px;
+  right: 20px;
+  width: auto;
+  max-width: 900px;
+  margin: 0 auto;
+  z-index: 40;
+}
+
+/* When sidebar is collapsed */
+body.sidebar-collapsed .notice {
+  left: 95px;
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .notice,
+  body.sidebar-collapsed .notice {
+    top: 72px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    margin: 0;
+  }
+}
