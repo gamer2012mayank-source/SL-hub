@@ -1265,58 +1265,7 @@ async function deleteComment(commentId) {
       setProfileOpen(true);
       setMenuOpen(false);
     }}
-    aria-label={`Open ${article.author}'s profile`}
-  >
-    {article.authorAvatar ? (
-      <img src={article.authorAvatar} alt="" />
-    ) : (
-      initials(article.author)
-    )}
-  </button>
-
-  <div>
-    <button
-      type="button"
-      className="post-author-name"
-      onClick={() => {
-        if (!article.authorUsername) return;
-        setActiveArticle(null);
-        setProfileUsername(article.authorUsername);
-        setProfileOpen(true);
-        setMenuOpen(false);
-      }}
-    >
-      <strong>{article.author}</strong>
-    </button>
-    <small>{article.date}</small>
-  </div>
-</div>
-  <span className="eyebrow">{article.category}</span>
-                      <button className="story-title" onClick={() => setActiveArticle(article)}>
-                        {article.title}
-                      </button>
-                      <p>{article.excerpt || 'Open this story to read more from the SLHUB community.'}</p>
-                      <div className="story-meta">
-                        <span className="mini-avatar">{initials(article.author)}</span>
-                        <b>{article.author}</b>
-                        <span>· {article.date}</span>
-                        <div className="meta-actions">
-                          <button aria-label="Like story"
-                            onClick={() => toggleInList(article.id, liked, setLiked)}>
-                            <Heart size={16} fill={liked.includes(article.id) ? 'currentColor' : 'none'} />
-                          </button>
-                          <button aria-label="Save story"
-                            onClick={() => toggleInList(article.id, saved, setSaved)}>
-                            <Bookmark size={16} fill={saved.includes(article.id) ? 'currentColor' : 'none'} />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
-          </section>
+<section className="stories-section" id="discover">
 
           <section className="writer-banner" id="writers">
             <div className="writer-icon"><PenLine size={24} /></div>
