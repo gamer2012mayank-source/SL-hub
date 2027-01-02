@@ -36,6 +36,8 @@ async function getCroppedImage(imageSrc, pixelCrop) {
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
 
+console.log('Crop pixels:', pixelCrop);
+console.log('Original dimensions:', naturalWidth, naturalHeight);
   ctx.drawImage(
     image,
     Math.round(pixelCrop.x),
