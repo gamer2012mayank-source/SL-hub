@@ -139,11 +139,28 @@ export default function App() {
     title: '', excerpt: '', content: '', category: 'Technology', tags: ''
   });
   const [adminOpen, setAdminOpen] = useState(false);
-  const [profileOpen, setProfileOpen] = useState(false);
-const [profileUsername, setProfileUsername] = useState(null);
-  const [activeView, setActiveView] = useState(
+  const [profileOpen, setProfileOpen] = useState(
+  () => localStorage.getItem('slhub_profile_open') === 'true'
+);
+
+const [profileUsername, setProfileUsername] = useState(
+  () => localStorage.getItem('slhub_profile_username') || null
+);
+
+const [activeView, setActiveView] = useState(
   () => localStorage.getItem('slhub_active_view') || 'home'
 );
+
+useEffect(() => {
+  localStorage.setItem('slhub_profile_open', String(profileOpen));
+
+  if (profileUsername) {
+    localStorage.setItem('slhub_profile_username', profileUsername);
+  } else {
+    localStorage.removeItem('slhub_profile_username');
+  }
+}, [profileOpen, profileUsername]);
+
 
   // MESSAGES SYSTEM
 const [selectedChat, setSelectedChat] = useState(null);
