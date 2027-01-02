@@ -2261,3 +2261,57 @@ body.sidebar-collapsed .admin-anime-banner {
     place-items: center;
   }
 }
+
+@media (max-width: 760px) {
+  .messages-page {
+    margin-left: 80px !important;
+    width: calc(100% - 80px) !important;
+    padding: 8px !important;
+    box-sizing: border-box;
+    min-height: 100vh;
+  }
+
+  .messages-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .messages-inbox {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 8px !important;
+    box-sizing: border-box;
+    border: 0 !important;
+  }
+
+  .chat-search {
+    width: 100% !important;
+    margin: 0 0 10px !important;
+    box-sizing: border-box;
+  }
+
+  .conversation-list {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .conversation-item {
+    width: 100% !important;
+  }
+}
