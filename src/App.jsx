@@ -140,6 +140,7 @@ export default function App() {
   });
   const [adminOpen, setAdminOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+const [profileUsername, setProfileUsername] = useState(null);
   const [activeView, setActiveView] = useState(
   () => localStorage.getItem('slhub_active_view') || 'home'
 );
