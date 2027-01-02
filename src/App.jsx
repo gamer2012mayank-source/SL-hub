@@ -554,10 +554,11 @@ const demoChats = [
           type="button"
           className="nav-profile-avatar"
           onClick={() => {
-            setActiveArticle(null);
-            setProfileOpen(true);
-            setMenuOpen(false);
-          }}
+  setActiveArticle(null);
+  setProfileUsername(null);
+  setProfileOpen(true);
+  setMenuOpen(false);
+}}
           title="My Profile"
           aria-label="My Profile"
         >
