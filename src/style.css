@@ -2332,3 +2332,25 @@ body.sidebar-collapsed .admin-anime-banner {
     padding-left: 6px !important;
   }
 }
+
+/* SL-HUB CHAT VISIBILITY FIX */
+.messages-page .messages-layout {
+  display: grid !important;
+  grid-template-columns: 280px minmax(0, 1fr) !important;
+  width: 100% !important;
+}
+
+.messages-page .chat-panel {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  min-width: 0 !important;
+  min-height: 550px !important;
+  background: var(--surface) !important;
+}
+
+.messages-page .chat-window {
+  display: flex !important;
+  width: 100% !important;
+  min-height: 550px !important;
+}
