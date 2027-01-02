@@ -93,32 +93,7 @@ export default function Profile({
     avatar: ''
   });
 
-  useEffect(() => {
-    async function loadProfile() {
-      try {
-        setLoading(true);
-        setError('');
-
-        const data = await request('/profile/me');
-
-        setProfile(data.user);
-        setArticles(data.articles || []);
-
-        setForm({
-          name: data.user.name || '',
-          username: data.user.username || '',
-          bio: data.user.bio || '',
-          avatar: data.user.avatar || ''
-        });
-      } catch (err) {
-        setError(err.message || 'Could not load your profile.');
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    if (user) loadProfile();
-  }, [user?.id, request]);
+  request('/profile/me')
 
   async function saveProfile(event) {
     event.preventDefault();
