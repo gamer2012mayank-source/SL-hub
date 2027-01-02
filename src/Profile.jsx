@@ -110,6 +110,15 @@ const [followLoading, setFollowLoading] = useState(false);
       });
 
       setProfile(data.user);
+      const currentUserId = String(user?._id || user?.id || '');
+
+const followers = data.user.followers || [];
+
+setIsFollowing(
+  followers.some(follower =>
+    String(follower?._id || follower) === currentUserId
+  )
+);
       onUserUpdate(data.user);
       setEditing(false);
     } catch (err) {
