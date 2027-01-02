@@ -140,7 +140,12 @@ export default function App() {
   });
   const [adminOpen, setAdminOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
-  const [activeView, setActiveView] = useState('home');
+  const [activeView, setActiveView] = useState(
+  () => localStorage.getItem('slhub_active_view') || 'home'
+);
+  useEffect(() => {
+  localStorage.setItem('slhub_active_view', activeView);
+}, [activeView]);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   useEffect(() => {
   const handleScroll = () => {
