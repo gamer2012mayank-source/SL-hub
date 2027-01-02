@@ -88,7 +88,15 @@ role: {
   type: String,
   enum: ['reader', 'writer', 'admin'],
   default: 'writer'
-}
+},
+  followers: [{
+  type: mongoose.Schema.Types.ObjectId,
+  ref: 'User'
+}],
+following: [{
+  type: mongoose.Schema.Types.ObjectId,
+  ref: 'User'
+}],
 }, { timestamps: true });
 
 // ARTICLE MODEL
