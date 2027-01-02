@@ -127,7 +127,36 @@ setIsFollowing(
       setSaving(false);
     }
   }
+async function toggleFollow() {
+  if (!profile || followLoading) return;
 
+  try {
+    setFollowLoading(true);
+
+    const method = isFollowing ? 'DELETE' : 'POST';
+
+    const data = await request(
+      `/profile/${encodeURIComponent(profile.username)}/follow`,
+      { method }
+    );
+
+    setIsFollowing(data.following);
+
+    setProfile(current => ({
+      ...current,
+      followers: data.following
+        ? [...(current.followers || []), user._id || user.id]
+        : (current.followers || []).filter(follower =>
+            String(follower?._id || follower) !==
+            String(user._id || user.id)
+          )
+    }));
+  } catch (err) {
+    setError(err.message || 'Could not update follow status.');
+  } finally {
+    setFollowLoading(false);
+  }
+}
   // SELECT PROFILE IMAGE
   function uploadAvatar(event) {
     const file = event.target.files?.[0];
