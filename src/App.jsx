@@ -167,6 +167,40 @@ const [mobileChatOpen, setMobileChatOpen] = useState(false);
     document.body.classList.remove('sidebar-collapsed');
   };
 }, []);
+
+  // TEMPORARY CHAT PREVIEW DATA
+const demoChats = [
+  {
+    id: 'chat-1',
+    name: 'Alex Morgan',
+    username: '@alexm',
+    avatar: '',
+    lastMessage: 'Hey! How are you?',
+    time: '10:42 AM',
+    unread: 2,
+    online: true
+  },
+  {
+    id: 'chat-2',
+    name: 'Creative Studio',
+    username: '@creativestudio',
+    avatar: '',
+    lastMessage: 'That design looks amazing!',
+    time: 'Yesterday',
+    unread: 0,
+    online: false
+  },
+  {
+    id: 'chat-3',
+    name: 'Jordan Lee',
+    username: '@jordanlee',
+    avatar: '',
+    lastMessage: 'Thanks for sharing!',
+    time: 'Yesterday',
+    unread: 1,
+    online: false
+  }
+];
   const [pending, setPending] = useState([]);
 
   useEffect(() => {
