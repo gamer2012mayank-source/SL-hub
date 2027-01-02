@@ -204,4 +204,95 @@ export default function profileRoutes(app, User, Article, auth) {
       });
     }
   });
+  // FOLLOW A USER
+  app.post('/api/profile/:username/follow', auth, async (req, res) => {
+    try {
+      const targetUser = await User.findOne({
+        username: req.params.username.toLowerCase()
+      });
+
+      if (!targetUser) {
+        return res.status(404).json({
+          error: 'User not found'
+        });
+      }
+
+      if (String(targetUser._id) === String(req.user.id)) {
+        return res.status(400).json({
+          error: 'You cannot follow yourself'
+        });
+      }
+
+      await Promise.all([
+        User.updateOne(
+          { _id: req.user.id },
+          { $addToSet: { following: targetUser._id } }
+        ),
+        User.updateOne(
+          { _id: targetUser._id },
+          { $addToSet: { followers: req.user.id } }
+        )
+      ]);
+
+      const updatedUser = await User.findById(targetUser._id);
+
+      res.json({
+        message: 'User followed successfully',
+        following: true,
+        followersCount: updatedUser.followers?.length || 0
+      });
+
+    } catch (error) {
+      console.error('Follow error:', error);
+      res.status(500).json({
+        error: 'Could not follow user'
+      });
+    }
+  });
+
+  // UNFOLLOW A USER
+  app.delete('/api/profile/:username/follow', auth, async (req, res) => {
+    try {
+      const targetUser = await User.findOne({
+        username: req.params.username.toLowerCase()
+      });
+
+      if (!targetUser) {
+        return res.status(404).json({
+          error: 'User not found'
+        });
+      }
+
+      if (String(targetUser._id) === String(req.user.id)) {
+        return res.status(400).json({
+          error: 'You cannot unfollow yourself'
+        });
+      }
+
+      await Promise.all([
+        User.updateOne(
+          { _id: req.user.id },
+          { $pull: { following: targetUser._id } }
+        ),
+        User.updateOne(
+          { _id: targetUser._id },
+          { $pull: { followers: req.user.id } }
+        )
+      ]);
+
+      const updatedUser = await User.findById(targetUser._id);
+
+      res.json({
+        message: 'User unfollowed successfully',
+        following: false,
+        followersCount: updatedUser.followers?.length || 0
+      });
+
+    } catch (error) {
+      console.error('Unfollow error:', error);
+      res.status(500).json({
+        error: 'Could not unfollow user'
+      });
+    }
+  });
 }
