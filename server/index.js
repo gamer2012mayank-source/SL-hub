@@ -461,6 +461,132 @@ app.post('/api/articles', auth, async (req, res) => {
   }
 });
 
+// GET ARTICLE COMMENTS
+app.get('/api/articles/:id/comments', async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(400).json({ message: 'Invalid article ID.' });
+    }
+
+    const article = await Article.findOne({
+      _id: id,
+      status: 'published'
+    }).populate('comments.user', 'name username avatar');
+
+    if (!article) {
+      return res.status(404).json({ message: 'Article not found.' });
+    }
+
+    res.json({
+      comments: article.comments || []
+    });
+  } catch (error) {
+    console.error('Get comments error:', error);
+    res.status(500).json({ message: 'Failed to load comments.' });
+  }
+});
+
+
+// ADD ARTICLE COMMENT
+app.post('/api/articles/:id/comments', auth, async (req, res) => {
+  try {
+    const { id } = req.params;
+    const text = String(req.body.text || '').trim();
+
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(400).json({ message: 'Invalid article ID.' });
+    }
+
+    if (!text) {
+      return res.status(400).json({ message: 'Comment cannot be empty.' });
+    }
+
+    if (text.length > 1000) {
+      return res.status(400).json({
+        message: 'Comment cannot exceed 1000 characters.'
+      });
+    }
+
+    const article = await Article.findOne({
+      _id: id,
+      status: 'published'
+    });
+
+    if (!article) {
+      return res.status(404).json({ message: 'Article not found.' });
+    }
+
+    article.comments.push({
+      user: req.user.id,
+      text
+    });
+
+    await article.save();
+
+    await article.populate('comments.user', 'name username avatar');
+
+    const newComment = article.comments[article.comments.length - 1];
+
+    res.status(201).json({
+      message: 'Comment added successfully.',
+      comment: newComment
+    });
+  } catch (error) {
+    console.error('Add comment error:', error);
+    res.status(500).json({ message: 'Failed to add comment.' });
+  }
+});
+
+
+// DELETE OWN COMMENT (ADMIN CAN DELETE ANY COMMENT)
+app.delete(
+  '/api/articles/:articleId/comments/:commentId',
+  auth,
+  async (req, res) => {
+    try {
+      const { articleId, commentId } = req.params;
+
+      if (
+        !mongoose.isValidObjectId(articleId) ||
+        !mongoose.isValidObjectId(commentId)
+      ) {
+        return res.status(400).json({ message: 'Invalid ID.' });
+      }
+
+      const article = await Article.findById(articleId);
+
+      if (!article) {
+        return res.status(404).json({ message: 'Article not found.' });
+      }
+
+      const comment = article.comments.id(commentId);
+
+      if (!comment) {
+        return res.status(404).json({ message: 'Comment not found.' });
+      }
+
+      const isOwner = comment.user.toString() === req.user.id;
+      const isAdmin = req.user.role === 'admin';
+
+      if (!isOwner && !isAdmin) {
+        return res.status(403).json({
+          message: 'You can only delete your own comments.'
+        });
+      }
+
+      comment.deleteOne();
+      await article.save();
+
+      res.json({ message: 'Comment deleted successfully.' });
+    } catch (error) {
+      console.error('Delete comment error:', error);
+      res.status(500).json({ message: 'Failed to delete comment.' });
+    }
+  }
+);
+
 // DELETE ARTICLE: AUTHOR OR ADMIN
 app.delete('/api/articles/:id', auth, async (req, res) => {
   try {
