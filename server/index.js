@@ -126,7 +126,21 @@ const ArticleSchema = new mongoose.Schema({
     enum: ['draft', 'pending', 'published', 'rejected'],
     default: 'pending'
   },
-  tags: [String]
+  tags: [String], 
+  
+    comments: [{
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      required: true
+    },
+    text: {
+      type: String,
+      required: true,
+      trim: true,
+      maxlength: 1000
+    }
+  }]
 }, { timestamps: true });
 
 const User = mongoose.model('User', UserSchema);
